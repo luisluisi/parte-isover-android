@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Parte de Producción por Turno v17 (Offline)</title>
+<title>Parte de Producción por Turno v18 (Offline)</title>
 <style>
   :root {
     color-scheme: dark;
@@ -387,6 +387,65 @@
     .hl-dot { display: none !important; }
     select, input[type="date"] { -webkit-appearance: none; appearance: none; font-size: 7.6pt !important; padding: 1px 2px !important; }
   }
+
+.month-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 6px 10px;
+  margin-bottom: 8px;
+}
+.month-nav-btn {
+  min-width: 38px;
+  height: 36px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--elev);
+  color: var(--text);
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.month-nav-btn:hover { border-color: var(--sg-cyan, #3B98DA); }
+.month-center {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.month-label {
+  font-size: 15px;
+  font-weight: 800;
+  color: #FFDD00;
+  letter-spacing: 0.2px;
+  cursor: pointer;
+  text-transform: capitalize;
+}
+.month-count {
+  font-size: 11px;
+  font-weight: 700;
+  color: #E2E8F0;
+  background: #254A9A;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+.month-picker-hidden {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+  width: 1px;
+  height: 1px;
+}
 </style>
 <style id="dynamicPrintOrientation">@page { size: A4 landscape; margin: 4mm; }  .person-row { cursor: pointer; transition: background 0.12s ease; }
   .person-row:hover td { background: rgba(146, 208, 80, 0.12) !important; }
@@ -545,7 +604,7 @@
         <text x="40" y="32" font-family="system-ui, -apple-system, 'Segoe UI', Arial, sans-serif" font-size="7.3" font-weight="700" fill="#9AA9C2" letter-spacing="1.15">SAINT-GOBAIN</text>
       </svg>
       <div>
-        <h1>Parte de Producción por Turno <span class="ver-pill">v17</span></h1>
+        <h1>Parte de Producción por Turno <span class="ver-pill">v18</span></h1>
         <div class="save-meta">
           <span class="dot-ok"></span>
           <span id="saveStatus">100% Offline · Guardado inicial</span>
@@ -575,6 +634,15 @@
 
   <!-- VIEW: PARTE DIARIO -->
   <section id="view-parte">
+    <div class="month-bar no-print" id="monthBar">
+      <button type="button" class="month-nav-btn" onclick="stepMonth(-1)" title="Mes anterior">‹</button>
+      <div class="month-center">
+        <span class="month-label" id="activeMonthLabel" onclick="openMonthPicker()" title="Pulsa para elegir otro mes">—</span>
+        <span class="month-count" id="activeMonthCount">0 días</span>
+        <input type="month" id="monthPickerInput" class="month-picker-hidden" onchange="onMonthPickerChange(this.value)">
+      </div>
+      <button type="button" class="month-nav-btn" onclick="stepMonth(1)" title="Mes siguiente">›</button>
+    </div>
     <div class="sheet-tabs-bar no-print" id="sheetTabsBar"></div>
 
     <div class="panel no-print">
@@ -997,7 +1065,7 @@
     </div>
     <div class="modal-body">
       <div class="manual-tabs" id="manualTabs">
-        <button type="button" class="manual-tab active" onclick="showManualTab(0)">1. Guardar días</button>
+        <button type="button" class="manual-tab active" onclick="showManualTab(0)">1. Guardar días y Meses</button>
         <button type="button" class="manual-tab" onclick="showManualTab(1)">2. Cargar Excel</button>
         <button type="button" class="manual-tab" onclick="showManualTab(2)">3. Móvil → PC (OneDrive)</button>
         <button type="button" class="manual-tab" onclick="showManualTab(3)">4. Personal y OTVC</button>
@@ -1063,7 +1131,7 @@
 <div id="toastContainer"></div>
 
 <script>
-const STORAGE_KEY = 'parte_prod_offline_v17';
+const STORAGE_KEY = 'parte_prod_offline_v18';
 const VIEW_MODE_KEY = 'parte_prod_offline_v13_viewmode';
 const INITIAL_DATA = {"plantillaList": [], "rtfList": [], "carretillerosList": [], "turnosList": ["Mañana", "Tarde", "Noche"], "codigosList": [{"code": "062", "desc": ""}, {"code": "061", "desc": ""}, {"code": "060", "desc": "Fundidor Roca"}, {"code": "058", "desc": "Fibrador Roca"}, {"code": "072", "desc": ""}, {"code": "071", "desc": ""}, {"code": "070", "desc": ""}, {"code": "075", "desc": "CPL Roca"}, {"code": "074", "desc": ""}, {"code": "029", "desc": ""}, {"code": "019", "desc": ""}, {"code": "067", "desc": ""}, {"code": "030", "desc": "Control Roca"}, {"code": "012", "desc": ""}, {"code": "011", "desc": ""}, {"code": "015", "desc": "Ayudante Roca"}, {"code": "026", "desc": ""}, {"code": "047", "desc": ""}, {"code": "049", "desc": ""}, {"code": "048", "desc": ""}, {"code": "050", "desc": "Op. Esp. Roca"}, {"code": "098", "desc": "Supl. M.O. Roca 1 Op."}, {"code": "099", "desc": "Supl. M.O. Roca +1 Op."}, {"code": "068", "desc": ""}, {"code": "090", "desc": ""}, {"code": "084", "desc": ""}, {"code": "045", "desc": ""}, {"code": "014", "desc": ""}, {"code": "046", "desc": "Carretillero B"}, {"code": "013", "desc": "Carretillero E"}, {"code": "016", "desc": "Carretillero Relevo / Bocadillo"}, {"code": "51", "desc": "Carretillero Roca"}, {"code": "020", "desc": ""}, {"code": "027", "desc": ""}, {"code": "125", "desc": "Formación Roca"}, {"code": "120", "desc": "Formación TEL"}, {"code": "40", "desc": "Exceso / Ausencia"}, {"code": "11/12", "desc": "Licencia Sindical"}, {"code": "1", "desc": ""}, {"code": "5", "desc": "Vacaciones"}, {"code": "6", "desc": ""}, {"code": "11", "desc": ""}, {"code": "19", "desc": ""}, {"code": "20", "desc": "Hora Extra Normal"}, {"code": "21", "desc": ""}], "rowPuestos": ["OTVC Fundidor", "OTVC Fibrador", "CPL Jefe de equipo", "OPL Control de Línea", "OEL Ayte. de Línea", "OEL Colocador 1", "OEL Enrolla/Embalad.", "OEL Multipack", "OEL Enfundadora", "Op. Especialista 1", "Op. Especialista 2", "Op. Especialista 3", "Carretilleros", "Carretilleros"], "teams": {"rtf": {"A1": {"code": "016", "name": ""}, "B1": {"code": "016", "name": ""}, "C1": {"code": "016", "name": ""}, "D1": {"code": "016", "name": ""}, "E": {"code": "016", "name": ""}, "JN": {"code": "016", "name": ""}, "LUIS": {"code": "016", "name": ""}}, "otvc": {"A1": {"fundidor": "", "fibrador": ""}, "A2": {"fundidor": "", "fibrador": ""}, "A1+A2": {"fundidor": "", "fibrador": ""}, "B1": {"fundidor": "", "fibrador": ""}, "B2": {"fundidor": "", "fibrador": ""}, "B1+B2": {"fundidor": "", "fibrador": ""}, "C1": {"fundidor": "", "fibrador": ""}, "C2": {"fundidor": "", "fibrador": ""}, "C1+C2": {"fundidor": "", "fibrador": ""}, "D1": {"fundidor": "", "fibrador": ""}, "D2": {"fundidor": "", "fibrador": ""}, "D1+D2": {"fundidor": "", "fibrador": ""}, "E": {"fundidor": "", "fibrador": ""}, "PARADA": {"fundidor": "", "fibrador": ""}}, "linea_b": {"names": ["B-1", "B-2", "B-3", "JN", "PARADA"], "data": {"B-1": {"CPL Jefe de equipo": "", "OPL Control de Línea": "", "OEL Ayte. de Línea": "", "OEL Colocador 1": "", "OEL Enrolla/Embalad.": "", "OEL Multipack": "", "OEL Enfundadora": "", "Op. Especialista 1": "", "Op. Especialista 2": "", "Op. Especialista 3": ""}, "B-2": {"CPL Jefe de equipo": "", "OPL Control de Línea": "", "OEL Ayte. de Línea": "", "OEL Colocador 1": "", "OEL Enrolla/Embalad.": "", "OEL Multipack": "", "OEL Enfundadora": "", "Op. Especialista 1": "", "Op. Especialista 2": "", "Op. Especialista 3": ""}, "B-3": {"CPL Jefe de equipo": "", "OPL Control de Línea": "", "OEL Ayte. de Línea": "", "OEL Colocador 1": "", "OEL Enrolla/Embalad.": "", "OEL Multipack": "", "OEL Enfundadora": "", "Op. Especialista 1": "", "Op. Especialista 2": "", "Op. Especialista 3": ""}, "JN": {"CPL Jefe de equipo": "", "OPL Control de Línea": "", "OEL Ayte. de Línea": "", "OEL Colocador 1": "", "OEL Enrolla/Embalad.": "", "OEL Multipack": "", "OEL Enfundadora": "", "Op. Especialista 1": "", "Op. Especialista 2": "", "Op. Especialista 3": ""}, "PARADA": {"CPL Jefe de equipo": "", "OPL Control de Línea": "", "OEL Ayte. de Línea": "", "OEL Colocador 1": "", "OEL Enrolla/Embalad.": "", "OEL Multipack": "", "OEL Enfundadora": "", "Op. Especialista 1": "", "Op. Especialista 2": "", "Op. Especialista 3": ""}}}, "linea_e": {"names": ["Ninguno", "A-1", "A-2", "B-1", "B-2", "C-1", "C-2", "D-1", "D-2", "E", "PARADA"], "data": {"Ninguno": {"CPL Jefe de equipo": "", "OPL Control de Línea": "", "OEL Ayte. de Línea": "", "OEL Colocador 1": "", "OEL Enrolla/Embalad.": "", "OEL Multipack": "", "OEL Enfundadora": "", "Op. Especialista 1": "", "Op. Especialista 2": "", "Op. Especialista 3": ""}, "A-1": {"CPL Jefe de equipo": "", "OPL Control de Línea": "", "OEL Ayte. de Línea": "", "OEL Colocador 1": "", "OEL Enrolla/Embalad.": "", "OEL Multipack": "", "OEL Enfundadora": "", "Op. Especialista 1": "", "Op. Especialista 2": "", "Op. Especialista 3": ""}, "A-2": {"CPL Jefe de equipo": "", "OPL Control de Línea": "", "OEL Ayte. de Línea": "", "OEL Colocador 1": "", "OEL Enrolla/Embalad.": "", "OEL Multipack": "", "OEL Enfundadora": "", "Op. Especialista 1": "", "Op. Especialista 2": "", "Op. Especialista 3": ""}, "B-1": {"CPL Jefe de equipo": "", "OPL Control de Línea": "", "OEL Ayte. de Línea": "", "OEL Colocador 1": "", "OEL Enrolla/Embalad.": "", "OEL Multipack": "", "OEL Enfundadora": "", "Op. Especialista 1": "", "Op. Especialista 2": "", "Op. Especialista 3": ""}, "B-2": {"CPL Jefe de equipo": "", "OPL Control de Línea": "", "OEL Ayte. de Línea": "", "OEL Colocador 1": "", "OEL Enrolla/Embalad.": "", "OEL Multipack": "", "OEL Enfundadora": "", "Op. Especialista 1": "", "Op. Especialista 2": "", "Op. Especialista 3": ""}, "C-1": {"CPL Jefe de equipo": "", "OPL Control de Línea": "", "OEL Ayte. de Línea": "", "OEL Colocador 1": "", "OEL Enrolla/Embalad.": "", "OEL Multipack": "", "OEL Enfundadora": "", "Op. Especialista 1": "", "Op. Especialista 2": "", "Op. Especialista 3": ""}, "C-2": {"CPL Jefe de equipo": "", "OPL Control de Línea": "", "OEL Ayte. de Línea": "", "OEL Colocador 1": "", "OEL Enrolla/Embalad.": "", "OEL Multipack": "", "OEL Enfundadora": "", "Op. Especialista 1": "", "Op. Especialista 2": "", "Op. Especialista 3": ""}, "D-1": {"CPL Jefe de equipo": "", "OPL Control de Línea": "", "OEL Ayte. de Línea": "", "OEL Colocador 1": "", "OEL Enrolla/Embalad.": "", "OEL Multipack": "", "OEL Enfundadora": "", "Op. Especialista 1": "", "Op. Especialista 2": "", "Op. Especialista 3": ""}, "D-2": {"CPL Jefe de equipo": "", "OPL Control de Línea": "", "OEL Ayte. de Línea": "", "OEL Colocador 1": "", "OEL Enrolla/Embalad.": "", "OEL Multipack": "", "OEL Enfundadora": "", "Op. Especialista 1": "", "Op. Especialista 2": "", "Op. Especialista 3": ""}, "E": {"CPL Jefe de equipo": "", "OPL Control de Línea": "", "OEL Ayte. de Línea": "", "OEL Colocador 1": "", "OEL Enrolla/Embalad.": "", "OEL Multipack": "", "OEL Enfundadora": "", "Op. Especialista 1": "", "Op. Especialista 2": "", "Op. Especialista 3": ""}, "PARADA": {"CPL Jefe de equipo": "", "OPL Control de Línea": "", "OEL Ayte. de Línea": "", "OEL Colocador 1": "", "OEL Enrolla/Embalad.": "", "OEL Multipack": "", "OEL Enfundadora": "", "Op. Especialista 1": "", "Op. Especialista 2": "", "Op. Especialista 3": ""}}}, "linea_roca": {"names": ["Ninguno", "A-1", "A-2", "B-1", "B-2", "C-1", "C-2", "D-1", "D-2", "E", "PARADA"], "data": {"Ninguno": {"OTVC Fundidor": "", "OTVC Fibrador": "", "CPL Jefe de equipo": "", "OPL Control de Línea": "", "OEL Ayte. de Línea": "", "OEL Colocador 1": "", "OEL Enrolla/Embalad.": "", "OEL Multipack": "", "OEL Enfundadora": "", "Op. Especialista 1": "", "Op. Especialista 2": "", "Op. Especialista 3": ""}, "A-1": {"OTVC Fundidor": "", "OTVC Fibrador": "", "CPL Jefe de equipo": "", "OPL Control de Línea": "", "OEL Ayte. de Línea": "", "OEL Colocador 1": "", "OEL Enrolla/Embalad.": "", "OEL Multipack": "", "OEL Enfundadora": "", "Op. Especialista 1": "", "Op. Especialista 2": "", "Op. Especialista 3": ""}, "A-2": {"OTVC Fundidor": "", "OTVC Fibrador": "", "CPL Jefe de equipo": "", "OPL Control de Línea": "", "OEL Ayte. de Línea": "", "OEL Colocador 1": "", "OEL Enrolla/Embalad.": "", "OEL Multipack": "", "OEL Enfundadora": "", "Op. Especialista 1": "", "Op. Especialista 2": "", "Op. Especialista 3": ""}, "B-1": {"OTVC Fundidor": "", "OTVC Fibrador": "", "CPL Jefe de equipo": "", "OPL Control de Línea": "", "OEL Ayte. de Línea": "", "OEL Colocador 1": "", "OEL Enrolla/Embalad.": "", "OEL Multipack": "", "OEL Enfundadora": "", "Op. Especialista 1": "", "Op. Especialista 2": "", "Op. Especialista 3": ""}, "B-2": {"OTVC Fundidor": "", "OTVC Fibrador": "", "CPL Jefe de equipo": "", "OPL Control de Línea": "", "OEL Ayte. de Línea": "", "OEL Colocador 1": "", "OEL Enrolla/Embalad.": "", "OEL Multipack": "", "OEL Enfundadora": "", "Op. Especialista 1": "", "Op. Especialista 2": "", "Op. Especialista 3": ""}, "C-1": {"OTVC Fundidor": "", "OTVC Fibrador": "", "CPL Jefe de equipo": "", "OPL Control de Línea": "", "OEL Ayte. de Línea": "", "OEL Colocador 1": "", "OEL Enrolla/Embalad.": "", "OEL Multipack": "", "OEL Enfundadora": "", "Op. Especialista 1": "", "Op. Especialista 2": "", "Op. Especialista 3": ""}, "C-2": {"OTVC Fundidor": "", "OTVC Fibrador": "", "CPL Jefe de equipo": "", "OPL Control de Línea": "", "OEL Ayte. de Línea": "", "OEL Colocador 1": "", "OEL Enrolla/Embalad.": "", "OEL Multipack": "", "OEL Enfundadora": "", "Op. Especialista 1": "", "Op. Especialista 2": "", "Op. Especialista 3": ""}, "D-1": {"OTVC Fundidor": "", "OTVC Fibrador": "", "CPL Jefe de equipo": "", "OPL Control de Línea": "", "OEL Ayte. de Línea": "", "OEL Colocador 1": "", "OEL Enrolla/Embalad.": "", "OEL Multipack": "", "OEL Enfundadora": "", "Op. Especialista 1": "", "Op. Especialista 2": "", "Op. Especialista 3": ""}, "D-2": {"OTVC Fundidor": "", "OTVC Fibrador": "", "CPL Jefe de equipo": "", "OPL Control de Línea": "", "OEL Ayte. de Línea": "", "OEL Colocador 1": "", "OEL Enrolla/Embalad.": "", "OEL Multipack": "", "OEL Enfundadora": "", "Op. Especialista 1": "", "Op. Especialista 2": "", "Op. Especialista 3": ""}, "E": {"OTVC Fundidor": "", "OTVC Fibrador": "", "CPL Jefe de equipo": "", "OPL Control de Línea": "", "OEL Ayte. de Línea": "", "OEL Colocador 1": "", "OEL Enrolla/Embalad.": "", "OEL Multipack": "", "OEL Enfundadora": "", "Op. Especialista 1": "", "Op. Especialista 2": "", "Op. Especialista 3": ""}, "PARADA": {"OTVC Fundidor": "", "OTVC Fibrador": "", "CPL Jefe de equipo": "", "OPL Control de Línea": "", "OEL Ayte. de Línea": "", "OEL Colocador 1": "", "OEL Enrolla/Embalad.": "", "OEL Multipack": "", "OEL Enfundadora": "", "Op. Especialista 1": "", "Op. Especialista 2": "", "Op. Especialista 3": ""}}}, "coquillas": {"names": ["Ninguno", "COQ-1", "COQ-2", "COQ-3", "PARADA"], "data": {"Ninguno": {"CPL Jefe de equipo": "", "OPL Control de Línea": "", "OEL Ayte. de Línea": "", "OEL Colocador 1": "", "OEL Enrolla/Embalad.": "", "OEL Multipack": "", "OEL Enfundadora": "", "Op. Especialista 1": "", "Op. Especialista 2": "", "Op. Especialista 3": ""}, "COQ-1": {"CPL Jefe de equipo": "", "OPL Control de Línea": "", "OEL Ayte. de Línea": "", "OEL Colocador 1": "", "OEL Enrolla/Embalad.": "", "OEL Multipack": "", "OEL Enfundadora": "", "Op. Especialista 1": "", "Op. Especialista 2": "", "Op. Especialista 3": ""}, "COQ-2": {"CPL Jefe de equipo": "", "OPL Control de Línea": "", "OEL Ayte. de Línea": "", "OEL Colocador 1": "", "OEL Enrolla/Embalad.": "", "OEL Multipack": "", "OEL Enfundadora": "", "Op. Especialista 1": "", "Op. Especialista 2": "", "Op. Especialista 3": ""}, "COQ-3": {"CPL Jefe de equipo": "", "OPL Control de Línea": "", "OEL Ayte. de Línea": "", "OEL Colocador 1": "", "OEL Enrolla/Embalad.": "", "OEL Multipack": "", "OEL Enfundadora": "", "Op. Especialista 1": "", "Op. Especialista 2": "", "Op. Especialista 3": ""}, "PARADA": {"CPL Jefe de equipo": "", "OPL Control de Línea": "", "OEL Ayte. de Línea": "", "OEL Colocador 1": "", "OEL Enrolla/Embalad.": "", "OEL Multipack": "", "OEL Enfundadora": "", "Op. Especialista 1": "", "Op. Especialista 2": "", "Op. Especialista 3": ""}}}}, "sheetOrder": ["PLANTILLA"], "sheets": {"PLANTILLA": {"turno": "Mañana", "fecha": "", "rtfCode": "016", "rtfName": "", "teams": {"rtf": "", "otvc": "", "linea_b": "", "linea_e": "", "linea_e_sup": "", "coquillas": "", "roca": "", "roca_sup": "", "car_b": "", "car_e": "", "car_coq": "", "car_roca1": "", "car_roca2": "", "fibrador": ""}, "rows": [{"puesto": "OTVC Fundidor", "lb": {"c": "062", "n": "", "a": ""}, "le": {"c": "", "n": "", "a": ""}, "coq": {"c": "", "n": "", "a": ""}, "roca": {"c": "060", "n": "", "a": ""}, "form": {"c": "125", "n": "", "a": ""}}, {"puesto": "OTVC Fibrador", "lb": {"c": "061", "n": "", "a": ""}, "le": {"c": "", "n": "", "a": ""}, "coq": {"c": "", "n": "", "a": ""}, "roca": {"c": "058", "n": "", "a": ""}, "form": {"c": "125", "n": "", "a": ""}}, {"puesto": "CPL Jefe de equipo", "lb": {"c": "072", "n": "", "a": ""}, "le": {"c": "071", "n": "", "a": ""}, "coq": {"c": "070", "n": "", "a": ""}, "roca": {"c": "075", "n": "", "a": ""}, "form": {"c": "125", "n": "", "a": ""}}, {"puesto": "OPL Control de Línea", "lb": {"c": "029", "n": "", "a": ""}, "le": {"c": "019", "n": "", "a": ""}, "coq": {"c": "067", "n": "", "a": ""}, "roca": {"c": "030", "n": "", "a": ""}, "form": {"c": "6", "n": "", "a": ""}}, {"puesto": "OEL Ayte. de Línea", "lb": {"c": "012", "n": "", "a": ""}, "le": {"c": "011", "n": "", "a": ""}, "coq": {"c": "", "n": "", "a": ""}, "roca": {"c": "015", "n": "", "a": ""}, "form": {"c": "5", "n": "", "a": ""}}, {"puesto": "OEL Colocador 1", "lb": {"c": "026", "n": "", "a": ""}, "le": {"c": "", "n": "", "a": ""}, "coq": {"c": "", "n": "", "a": ""}, "roca": {"c": "", "n": "", "a": ""}, "form": {"c": "11", "n": "", "a": ""}}, {"puesto": "OEL Enrolla/Embalad.", "lb": {"c": "047", "n": "", "a": ""}, "le": {"c": "049", "n": "", "a": ""}, "coq": {"c": "", "n": "", "a": ""}, "roca": {"c": "050", "n": "", "a": ""}, "form": {"c": "1", "n": "", "a": ""}}, {"puesto": "OEL Multipack", "lb": {"c": "047", "n": "", "a": ""}, "le": {"c": "049", "n": "", "a": ""}, "coq": {"c": "", "n": "", "a": ""}, "roca": {"c": "050", "n": "", "a": ""}, "form": {"c": "5", "n": "", "a": ""}}, {"puesto": "OEL Enfundadora", "lb": {"c": "047", "n": "", "a": ""}, "le": {"c": "049", "n": "", "a": ""}, "coq": {"c": "048", "n": "", "a": ""}, "roca": {"c": "098", "n": "", "a": ""}, "form": {"c": "5", "n": "", "a": ""}}, {"puesto": "Op. Especialista 1", "lb": {"c": "", "n": "", "a": ""}, "le": {"c": "", "n": "", "a": ""}, "coq": {"c": "068", "n": "", "a": ""}, "roca": {"c": "", "n": "", "a": ""}, "form": {"c": "40", "n": "", "a": ""}}, {"puesto": "Op. Especialista 2", "lb": {"c": "", "n": "", "a": ""}, "le": {"c": "", "n": "", "a": ""}, "coq": {"c": "", "n": "", "a": ""}, "roca": {"c": "090", "n": "", "a": ""}, "form": {"c": "5", "n": "", "a": ""}}, {"puesto": "Op. Especialista 3", "lb": {"c": "", "n": "", "a": ""}, "le": {"c": "", "n": "", "a": ""}, "coq": {"c": "", "n": "", "a": ""}, "roca": {"c": "", "n": "", "a": ""}, "form": {"c": "5", "n": "", "a": ""}}, {"puesto": "Carretilleros", "lb": {"c": "", "n": "", "a": ""}, "le": {"c": "", "n": "", "a": ""}, "coq": {"c": "", "n": "", "a": ""}, "roca": {"c": "", "n": "", "a": ""}, "form": {"c": "1", "n": "", "a": ""}}, {"puesto": "Carretilleros", "lb": {"c": "046", "n": "", "a": ""}, "le": {"c": "013", "n": "", "a": ""}, "coq": {"c": "016", "n": "", "a": ""}, "roca": {"c": "51", "n": "", "a": ""}, "form": {"c": "5", "n": "", "a": ""}}], "highlights": {}, "obs": {"personal": "", "linea_b": "", "linea_e": "", "linea_c": "", "aguas": "", "encolado": "", "roca": ""}, "hlHeader": {"n3": false, "o3": false}, "formGreen": {}}}};
 
@@ -1188,13 +1256,214 @@ function sortSheetOrderCanonical() {
   return state.sheetOrder;
 }
 
+const MONTH_NAMES_ES = ['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
+function extractYearMonth(str) {
+  const m = String(str || '').match(/(\d{4})-(\d{2})/);
+  if (!m) return null;
+  const mm = Number(m[2]);
+  if (mm < 1 || mm > 12) return null;
+  return `${m[1]}-${m[2]}`;
+}
+function currentYearMonth() {
+  return extractYearMonth(todayISO()) || '2026-12';
+}
+function formatMonthLabel(ym) {
+  const m = String(ym || '').match(/^(\d{4})-(\d{2})$/);
+  if (!m) return ym || '';
+  const idx = Number(m[2]) - 1;
+  return `${MONTH_NAMES_ES[idx] || m[2]} ${m[1]}`;
+}
+function shiftYearMonth(ym, delta) {
+  const m = String(ym || currentYearMonth()).match(/^(\d{4})-(\d{2})$/);
+  if (!m) return currentYearMonth();
+  let y = Number(m[1]), mo = Number(m[2]) - 1 + delta;
+  while (mo < 0) { mo += 12; y -= 1; }
+  while (mo > 11) { mo -= 12; y += 1; }
+  return `${y}-${String(mo + 1).padStart(2, '0')}`;
+}
+function getMonthlyExcelFilename(ym) {
+  const m = extractYearMonth(ym) || (state && state.activeMonth) || currentYearMonth();
+  return `Parte_Produccion_${m}.xlsx`;
+}
+function makeCleanTemplateForState(st) {
+  const baseTpl = (st && st.plantillaTemplate)
+    ? clone(st.plantillaTemplate)
+    : (st && st.sheets && st.sheets.PLANTILLA ? clone(st.sheets.PLANTILLA) : clone(INITIAL_DATA.sheets.PLANTILLA));
+  normalizeSheetObs(baseTpl);
+  baseTpl.rtfName = '';
+  baseTpl.fecha = todayISO();
+  if (Array.isArray(baseTpl.rows)) {
+    baseTpl.rows.forEach(r => {
+      ['lb','le','coq','roca','form'].forEach(col => {
+        if (r[col] && typeof r[col] === 'object') { r[col].n = ''; r[col].a = ''; }
+      });
+    });
+  }
+  baseTpl.highlights = {};
+  baseTpl.formGreen = {};
+  baseTpl.hlHeader = false;
+  if (Array.isArray(baseTpl.obs)) baseTpl.obs.forEach(o => { if (o) o.text = ''; });
+  return baseTpl;
+}
+function ensureMonthBucket(st, ym) {
+  const key = extractYearMonth(ym) || currentYearMonth();
+  if (!st.months || typeof st.months !== 'object') st.months = {};
+  if (!st.months[key]) {
+    const cleanTpl = makeCleanTemplateForState(st);
+    cleanTpl.fecha = (key === currentYearMonth()) ? todayISO() : `${key}-01`;
+    st.months[key] = {
+      sheetOrder: ['PLANTILLA'],
+      sheets: { PLANTILLA: cleanTpl },
+      activeSheet: 'PLANTILLA'
+    };
+  } else {
+    const b = st.months[key];
+    if (!b.sheets || typeof b.sheets !== 'object') b.sheets = {};
+    if (!b.sheets.PLANTILLA) {
+      const cleanTpl = makeCleanTemplateForState(st);
+      cleanTpl.fecha = (key === currentYearMonth()) ? todayISO() : `${key}-01`;
+      b.sheets.PLANTILLA = cleanTpl;
+    }
+    if (!Array.isArray(b.sheetOrder)) b.sheetOrder = Object.keys(b.sheets);
+    Object.values(b.sheets).forEach(sh => { if (sh) normalizeSheetObs(sh); });
+  }
+  return st.months[key];
+}
+function saveActiveMonthPointer() {
+  if (!state || !state.months) return;
+  const ym = state.activeMonth || currentYearMonth();
+  if (state.months[ym]) {
+    state.months[ym].sheetOrder = state.sheetOrder;
+    state.months[ym].sheets = state.sheets;
+    state.months[ym].activeSheet = state.activeSheet;
+  }
+}
+function syncActiveMonthRefs(targetYm) {
+  const ym = extractYearMonth(targetYm) || state.activeMonth || currentYearMonth();
+  const bucket = ensureMonthBucket(state, ym);
+  state.activeMonth = ym;
+  state.sheetOrder = bucket.sheetOrder;
+  state.sheets = bucket.sheets;
+  state.activeSheet = (bucket.activeSheet && bucket.sheets[bucket.activeSheet]) ? bucket.activeSheet : (bucket.sheetOrder[0] || 'PLANTILLA');
+  sortSheetOrderCanonical();
+  bucket.sheetOrder = state.sheetOrder;
+  bucket.activeSheet = state.activeSheet;
+}
+function migrateLegacyToMonthly(p) {
+  const ymNow = currentYearMonth();
+  if (!p.plantillaTemplate) {
+    p.plantillaTemplate = p.sheets && p.sheets.PLANTILLA ? clone(p.sheets.PLANTILLA) : clone(INITIAL_DATA.sheets.PLANTILLA);
+  }
+  if (!p.months || typeof p.months !== 'object') {
+    p.months = {};
+    const oldSheets = p.sheets || {};
+    const oldOrder = Array.isArray(p.sheetOrder) ? p.sheetOrder : Object.keys(oldSheets);
+    const seen = new Set();
+    let preferredYm = null;
+    oldOrder.forEach(sn => {
+      if (!sn || sn === 'PLANTILLA' || sn === 'EQUIPOS_Y_PERSONAL' || seen.has(sn)) return;
+      seen.add(sn);
+      const sh = oldSheets[sn];
+      if (!sh) return;
+      normalizeSheetObs(sh);
+      const ym = extractYearMonth(sh.fecha) || ymNow;
+      const b = ensureMonthBucket(p, ym);
+      b.sheets[sn] = sh;
+      if (!b.sheetOrder.includes(sn)) b.sheetOrder.push(sn);
+      if (sn === p.activeSheet) preferredYm = ym;
+    });
+    Object.keys(oldSheets).forEach(sn => {
+      if (!sn || sn === 'PLANTILLA' || sn === 'EQUIPOS_Y_PERSONAL' || seen.has(sn)) return;
+      const sh = oldSheets[sn];
+      if (!sh) return;
+      normalizeSheetObs(sh);
+      const ym = extractYearMonth(sh.fecha) || ymNow;
+      const b = ensureMonthBucket(p, ym);
+      b.sheets[sn] = sh;
+      if (!b.sheetOrder.includes(sn)) b.sheetOrder.push(sn);
+      if (sn === p.activeSheet) preferredYm = ym;
+    });
+    if (p.sheets && p.sheets.PLANTILLA) {
+      const pYm = extractYearMonth(p.sheets.PLANTILLA.fecha) || ymNow;
+      const b = ensureMonthBucket(p, pYm);
+      b.sheets.PLANTILLA = clone(p.sheets.PLANTILLA);
+      normalizeSheetObs(b.sheets.PLANTILLA);
+    }
+    const monthKeys = Object.keys(p.months).sort();
+    p.activeMonth = preferredYm || monthKeys[monthKeys.length - 1] || ymNow;
+  } else {
+    Object.keys(p.months).forEach(ym => ensureMonthBucket(p, ym));
+    if (!p.activeMonth || !p.months[p.activeMonth]) {
+      const mks = Object.keys(p.months).sort();
+      p.activeMonth = mks[mks.length - 1] || ymNow;
+    }
+  }
+  const activeBucket = ensureMonthBucket(p, p.activeMonth);
+  p.sheetOrder = activeBucket.sheetOrder;
+  p.sheets = activeBucket.sheets;
+  if (!p.activeSheet || !p.sheets[p.activeSheet]) {
+    p.activeSheet = activeBucket.activeSheet || activeBucket.sheetOrder[0] || 'PLANTILLA';
+  }
+  activeBucket.activeSheet = p.activeSheet;
+  return p;
+}
+function renderMonthBar() {
+  const lbl = document.getElementById('activeMonthLabel');
+  const cnt = document.getElementById('activeMonthCount');
+  const inp = document.getElementById('monthPickerInput');
+  const ym = (state && state.activeMonth) || currentYearMonth();
+  if (lbl) lbl.textContent = formatMonthLabel(ym);
+  if (inp) inp.value = ym;
+  if (cnt) {
+    const days = getSavedDayNames ? getSavedDayNames().length : 0;
+    cnt.textContent = `${days} ${days === 1 ? 'día' : 'días'}`;
+  }
+}
+function switchToMonth(ym, opts) {
+  const target = extractYearMonth(ym);
+  if (!target) return false;
+  saveActiveMonthPointer();
+  const changed = target !== state.activeMonth;
+  syncActiveMonthRefs(target);
+  if (opts && opts.render !== false) {
+    renderAll();
+  }
+  if (!opts || opts.persist !== false) {
+    persist();
+  }
+  if (changed && opts && opts.toast !== false) {
+    toast(`Mes activo: ${formatMonthLabel(target)}`, 'info');
+  }
+  return changed;
+}
+function stepMonth(delta) {
+  const nextYm = shiftYearMonth(state.activeMonth || currentYearMonth(), delta);
+  switchToMonth(nextYm, { toast: true });
+}
+function openMonthPicker() {
+  const inp = document.getElementById('monthPickerInput');
+  if (!inp) return;
+  inp.value = state.activeMonth || currentYearMonth();
+  if (typeof inp.showPicker === 'function') {
+    try { inp.showPicker(); return; } catch (e) {}
+  }
+  inp.click();
+}
+function onMonthPickerChange(val) {
+  if (extractYearMonth(val)) switchToMonth(val, { toast: true });
+}
+
 function defaultState() {
   const d = clone(INITIAL_DATA);
-  if (d.sheets.PLANTILLA) {
-    if (!d.sheets.PLANTILLA.fecha) d.sheets.PLANTILLA.fecha = todayISO();
-    normalizeSheetObs(d.sheets.PLANTILLA);
-  }
-  d.activeSheet = d.sheetOrder[0] || 'PLANTILLA';
+  d.plantillaTemplate = clone(d.sheets.PLANTILLA);
+  normalizeSheetObs(d.plantillaTemplate);
+  d.months = {};
+  const ym = currentYearMonth();
+  d.activeMonth = ym;
+  const b = ensureMonthBucket(d, ym);
+  d.sheetOrder = b.sheetOrder;
+  d.sheets = b.sheets;
+  d.activeSheet = 'PLANTILLA';
   d.printOrient = 'landscape';
   d.lastSaved = nowStr();
   return d;
@@ -1202,13 +1471,13 @@ function defaultState() {
 
 let state = (() => {
   try {
-    const keys = [STORAGE_KEY, 'parte_prod_offline_v16', 'parte_prod_offline_v15', 'parte_prod_offline_v14'];
+    const keys = [STORAGE_KEY, 'parte_prod_offline_v17', 'parte_prod_offline_v16', 'parte_prod_offline_v15', 'parte_prod_offline_v14'];
     for (const k of keys) {
       const raw = localStorage.getItem(k);
       if (!raw) continue;
       const p = JSON.parse(raw);
-      if (p && p.sheets && p.sheetOrder && p.teams) {
-        p.sheetOrder.forEach(sn => { if (p.sheets[sn]) normalizeSheetObs(p.sheets[sn]); });
+      if (p && p.teams && (p.months || (p.sheets && p.sheetOrder))) {
+        migrateLegacyToMonthly(p);
         return p;
       }
     }
@@ -1219,6 +1488,7 @@ let state = (() => {
 let linkedFileHandle = null;
 
 function persist(showToast = false) {
+  saveActiveMonthPointer();
   state.lastSaved = nowStr();
   try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
   const el = document.getElementById('saveStatus');
@@ -1680,18 +1950,26 @@ function saveCurrentDay(silent) {
       if (!silent) toast('Rellena algún dato (equipo, persona u observación) antes de guardar el día', 'warn');
       return null;
     }
-    const targetName = computeShiftTabName(cur.fecha || todayISO(), cur.turno || 'Mañana');
+    const targetFecha = cur.fecha || todayISO();
+    const targetYm = extractYearMonth(targetFecha) || state.activeMonth;
+    const targetName = computeShiftTabName(targetFecha, cur.turno || 'Mañana');
     const savedCopy = clone(cur);
     savedCopy._isSaved = true;
+    state.sheets['PLANTILLA'] = createCleanTemplateSheet(cur);
+    state.plantillaTemplate = clone(state.sheets['PLANTILLA']);
+    if (targetYm !== state.activeMonth) {
+      saveActiveMonthPointer();
+      syncActiveMonthRefs(targetYm);
+    }
     const idxPlant = state.sheetOrder.indexOf('PLANTILLA');
     if (!state.sheets[targetName]) {
       if (idxPlant >= 0) state.sheetOrder.splice(idxPlant, 0, targetName);
       else state.sheetOrder.push(targetName);
     }
     state.sheets[targetName] = savedCopy;
-    state.sheets['PLANTILLA'] = createCleanTemplateSheet(cur);
     state.activeSheet = targetName;
-    renderSheetView();
+    sortSheetOrderCanonical();
+    renderAll();
     persist();
     const days = getSavedDayNames();
     if (!silent) toast(`Guardado como pestaña ${targetName} · Total: ${days.length} ${days.length===1?'día':'días'}`, 'ok');
@@ -1728,7 +2006,7 @@ function exportWorkbookXlsx() {
   const summaryMsg = days.length
     ? `Excel guardado con ${days.length} ${days.length===1?'día':'días'}: ${days.join(', ')}`
     : `Excel guardado (${totalSheets} pestañas)`;
-  saveBlobToLinkedOrDownload(blob, 'Parte_Produccion_Personal.xlsx', totalSheets, summaryMsg);
+  saveBlobToLinkedOrDownload(blob, getMonthlyExcelFilename(state.activeMonth), totalSheets, summaryMsg);
 }
 
 function updateLinkedFileUI() {
@@ -1784,7 +2062,7 @@ async function saveBlobToLinkedOrDownload(blob, defaultName, totalSheets, summar
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;
-  a.download = `Parte_Produccion_Personal_${todayISO()}.xlsx`;
+  a.download = defaultName || getMonthlyExcelFilename(state.activeMonth);
   document.body.appendChild(a);
   a.click();
   setTimeout(() => { a.remove(); URL.revokeObjectURL(url); }, 200);
@@ -1903,6 +2181,36 @@ async function processImportedXlsxFile(file) {
     }
 
     const sheets = Array.from(wbDoc.querySelectorAll('sheets > sheet'));
+    let detectedYm = extractYearMonth(file && file.name ? file.name : '');
+    if (!detectedYm) {
+      for (const sProbe of sheets) {
+        const snProbe = sProbe.getAttribute('name');
+        if (!snProbe || snProbe === 'EQUIPOS_Y_PERSONAL' || snProbe === 'PLANTILLA') continue;
+        let tProbe = relMap[sProbe.getAttribute('r:id')] || '';
+        if (!tProbe.startsWith('xl/')) tProbe = 'xl/' + tProbe.replace(/^\/?/, '');
+        if (!entries[tProbe]) continue;
+        const pDoc = parseXml(entries[tProbe]);
+        const cNodes = Array.from(pDoc.querySelectorAll('sheetData row c'));
+        for (const cn of cNodes) {
+          const ref = cn.getAttribute('r') || '';
+          if (ref === 'L2' || ref === 'K2' || ref === 'M2') {
+            const tv = cn.querySelector('v');
+            const isT = cn.getAttribute('t');
+            let val = '';
+            if (isT === 's' && tv) val = shared[Number(tv.textContent)] || '';
+            else if (isT === 'inlineStr') { const ti = cn.querySelector('is t'); val = ti ? ti.textContent : ''; }
+            else if (tv) val = tv.textContent;
+            const foundYm = extractYearMonth(val);
+            if (foundYm) { detectedYm = foundYm; break; }
+          }
+        }
+        if (detectedYm) break;
+      }
+    }
+    if (detectedYm && detectedYm !== state.activeMonth) {
+      saveActiveMonthPointer();
+      syncActiveMonthRefs(detectedYm);
+    }
     let added = 0, updated = 0;
     const keyMap = {3:'lb_c',4:'lb_n',5:'lb_a',6:'le_c',7:'le_n',8:'le_a',9:'coq_c',10:'coq_n',11:'coq_a',12:'roca_c',13:'roca_n',14:'roca_a',15:'form_c',16:'form_n',17:'form_a'};
     for (const s of sheets) {
@@ -2033,7 +2341,7 @@ async function processImportedXlsxFile(file) {
     if (state.sheetOrder.length && !state.sheets[state.activeSheet]) state.activeSheet = state.sheetOrder[0];
     renderAll();
     persist();
-    toast(`Excel cargado: ${added} pestaña(s) nueva(s), ${updated} actualizada(s)`, 'ok');
+    toast(`Excel cargado en ${formatMonthLabel(state.activeMonth)}: ${added} nueva(s), ${updated} actualizada(s)`, 'ok');
   } catch (err) {
     toast('Error al leer .xlsx: ' + (err ? err.message : err), 'error');
   }
@@ -2068,6 +2376,7 @@ function printSheet() {
 
 function renderSheetTabs() {
   sortSheetOrderCanonical();
+  renderMonthBar();
   const bar = document.getElementById('sheetTabsBar');
   bar.innerHTML = '';
   state.sheetOrder.forEach(name => {
@@ -2507,6 +2816,28 @@ function updateMeta(k, v) {
   if (curName !== 'PLANTILLA' && (k === 'fecha' || k === 'turno')) {
     const nextFecha = k === 'fecha' ? v : cur.fecha;
     const nextTurno = k === 'turno' ? v : cur.turno;
+    const targetYm = extractYearMonth(nextFecha);
+    if (k === 'fecha' && targetYm && targetYm !== state.activeMonth) {
+      const movedCopy = clone(cur);
+      movedCopy.fecha = nextFecha;
+      movedCopy.turno = nextTurno;
+      movedCopy._isSaved = false;
+      const nextTabM = computeShiftTabName(nextFecha, nextTurno);
+      saveActiveMonthPointer();
+      syncActiveMonthRefs(targetYm);
+      const idxPM = state.sheetOrder.indexOf('PLANTILLA');
+      if (!state.sheets[nextTabM]) {
+        if (idxPM >= 0) state.sheetOrder.splice(idxPM, 0, nextTabM);
+        else state.sheetOrder.push(nextTabM);
+        state.sheets[nextTabM] = movedCopy;
+      }
+      state.activeSheet = nextTabM;
+      sortSheetOrderCanonical();
+      renderAll();
+      persist();
+      toast(`Cambiado a ${formatMonthLabel(targetYm)} (${nextTabM})`, 'info');
+      return;
+    }
     const nextTab = computeShiftTabName(nextFecha, nextTurno);
     if (nextTab !== curName) {
       if (cur._isSaved) {
@@ -2870,11 +3201,24 @@ function updateNewSheetName() {
 function createNewSheet() {
   const name = document.getElementById('nsName').value.trim();
   if (!name) { toast('Escribe un nombre de pestaña', 'warn'); return; }
-  if (state.sheets[name]) { toast('Ya existe una pestaña llamada ' + name, 'warn'); return; }
   const tpl = state.sheets['PLANTILLA'] || state.sheets[state.activeSheet];
-  const copy = clone(tpl);
+  const fechaVal = document.getElementById('nsDate').value || todayISO();
+  const targetYm = extractYearMonth(fechaVal);
+  let switchedMonth = false;
+  if (targetYm && targetYm !== state.activeMonth) {
+    saveActiveMonthPointer();
+    syncActiveMonthRefs(targetYm);
+    switchedMonth = true;
+  }
+  if (state.sheets[name]) {
+    toast(`Ya existe la pestaña ${name} en ${formatMonthLabel(state.activeMonth)}`, 'warn');
+    if (switchedMonth) renderAll();
+    return;
+  }
+  const tplNow = state.sheets['PLANTILLA'] || state.plantillaTemplate || tpl;
+  const copy = clone(tplNow);
   normalizeSheetObs(copy);
-  copy.fecha = document.getElementById('nsDate').value || todayISO();
+  copy.fecha = fechaVal;
   copy.turno = document.getElementById('nsTurno').value;
   copy._isSaved = false;
   const idxPlant = state.sheetOrder.indexOf('PLANTILLA');
@@ -3709,7 +4053,7 @@ function deleteCodigo(i) { state.codigosList.splice(i,1); renderMasterAll(); per
 function exportBackupJSON() {
   const b = new Blob([JSON.stringify(state, null, 2)], { type:'application/json' });
   const u = URL.createObjectURL(b);
-  const a = document.createElement('a'); a.href = u; a.download = `Copia_Parte_Produccion_v4_${todayISO()}.json`;
+  const a = document.createElement('a'); a.href = u; a.download = `Copia_Parte_Produccion_v18_${todayISO()}.json`;
   document.body.appendChild(a); a.click(); setTimeout(() => { a.remove(); URL.revokeObjectURL(u); }, 100);
   toast('Copia JSON descargada', 'ok');
 }
@@ -3719,9 +4063,11 @@ function importBackupJSON(e) {
   r.onload = ev => {
     try {
       const p = JSON.parse(ev.target.result);
-      if (!p.sheets || !p.teams) throw new Error('JSON inválido');
-      p.sheetOrder.forEach(sn => { if (p.sheets[sn]) normalizeSheetObs(p.sheets[sn]); });
-      state = p; renderAll(); persist(true);
+      if (!p.teams || (!p.months && !p.sheets)) throw new Error('JSON inválido');
+      migrateLegacyToMonthly(p);
+      state = p;
+      syncActiveMonthRefs(state.activeMonth);
+      renderAll(); persist(true);
     } catch (err) { toast('Error JSON: ' + err.message, 'error'); }
   };
   r.readAsText(f); e.target.value = '';
@@ -3904,7 +4250,7 @@ async function compartirExcel() {
   saveCurrentDay(true);
   const { bytes, totalSheets } = buildWorkbookBytes();
   const days = getSavedDayNames();
-  const fileName = `Parte_Produccion_Personal_${todayISO()}.xlsx`;
+  const fileName = getMonthlyExcelFilename(state.activeMonth);
   const mime = 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
   const blob = new Blob([bytes], { type: mime });
   const summaryMsg = days.length
