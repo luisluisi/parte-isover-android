@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Parte de Producción por Turno v19 (Offline)</title>
+<title>Parte de Producción por Turno v20 (Offline)</title>
 <style>
   :root {
     color-scheme: dark;
@@ -446,6 +446,263 @@
   width: 1px;
   height: 1px;
 }
+
+/* v20 desktop defaults: hide mobile-only controls */
+.mobile-only-flex { display: none !important; }
+.mobile-only-block { display: none !important; }
+.mobile-help-btn { display: none; }
+.mobile-more-btn { display: none; }
+.mobile-teams-summary { display: none; }
+.more-menu-list { display: flex; flex-direction: column; gap: 8px; }
+.more-menu-meta {
+  background: #0F172A;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 9px 11px;
+  font-size: 12px;
+  color: #CBD5E1;
+  line-height: 1.45;
+}
+.more-menu-meta strong { color: #FFDD00; }
+
+/* Hide PC-only directory button on touch devices */
+@media (pointer: coarse) {
+  #btnPickYearDir { display: none !important; }
+}
+
+@media (max-width: 820px) {
+  .desktop-only { display: none !important; }
+  .mobile-only-flex { display: flex !important; }
+  .mobile-only-block { display: block !important; }
+
+  /* 1. Ultra-compact 3-row mobile topbar */
+  .topbar { position: static !important; padding: 8px 10px 8px !important; }
+  .topbar-inner {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 7px !important;
+  }
+  .brand {
+    width: 100% !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 8px !important;
+  }
+  .brand-svg { width: 96px !important; height: 31px !important; flex-shrink: 0; }
+  .brand-title-wrap { flex: 1; min-width: 0; display: flex; align-items: center; gap: 6px; }
+  .brand h1 { display: none !important; }
+  .save-meta { display: none !important; }
+  .mobile-help-btn {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--elev);
+    color: #E2E8F0;
+    font-size: 15px;
+    font-weight: 800;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  #topbarToolbar {
+    display: grid !important;
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 6px !important;
+    width: 100% !important;
+    padding-top: 0 !important;
+  }
+  #modeParteBtn, #modeMasterBtn {
+    min-height: 38px !important;
+    font-size: 13px !important;
+    font-weight: 700 !important;
+    justify-content: center !important;
+    padding: 6px 8px !important;
+  }
+  #btnLoadExcelTop, #btnSaveDayTop, #btnSaveExcelTop, #btnShareExcelTop, #btnPrintA4Top, #btnHelpDesktopTop {
+    display: none !important;
+  }
+
+  .mobile-row3-actions {
+    display: grid !important;
+    grid-template-columns: 0.9fr 1.05fr 1.25fr auto !important;
+    gap: 5px !important;
+    width: 100% !important;
+  }
+  .mobile-row3-actions .btn {
+    min-height: 38px !important;
+    padding: 6px 7px !important;
+    font-size: 12px !important;
+    font-weight: 700 !important;
+    justify-content: center !important;
+    white-space: nowrap !important;
+  }
+  .mobile-more-btn {
+    display: inline-flex !important;
+    min-width: 56px;
+  }
+
+  /* 2. Single-line Month/Year bar on mobile */
+  .month-bar {
+    flex-wrap: nowrap !important;
+    padding: 5px 8px !important;
+    gap: 6px !important;
+    margin-bottom: 6px !important;
+  }
+  .month-center {
+    flex: 1 !important;
+    flex-wrap: nowrap !important;
+    gap: 6px !important;
+    min-width: 0 !important;
+    overflow: hidden !important;
+  }
+  .month-label {
+    font-size: 14.5px !important;
+    white-space: nowrap !important;
+  }
+  .month-count {
+    font-size: 11px !important;
+    padding: 2px 7px !important;
+    white-space: nowrap !important;
+    flex-shrink: 0 !important;
+  }
+  #monthBarActions, #btnPickYearDir, #btnExportYearZip { display: none !important; }
+
+  /* Sheet tabs bar compact */
+  .sheet-tabs-bar {
+    padding: 5px 6px !important;
+    gap: 5px !important;
+    margin-bottom: 6px !important;
+  }
+  .sheet-tab {
+    min-height: 34px !important;
+    padding: 5px 11px !important;
+    font-size: 12.5px !important;
+  }
+
+  /* 3. Collapsible "Selección rápida de equipos" summary bar on mobile */
+  .teams-panel-wrap {
+    padding: 7px 9px !important;
+    margin-bottom: 7px !important;
+  }
+  .mobile-teams-summary {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 6px !important;
+  }
+  .mobile-teams-summary-text {
+    flex: 1;
+    min-width: 0;
+    font-size: 12px;
+    font-weight: 700;
+    color: #E2E8F0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .mobile-teams-summary-text strong { color: #FFDD00; }
+  .mobile-teams-summary-actions {
+    display: flex;
+    gap: 5px;
+    flex-shrink: 0;
+  }
+  .mobile-teams-summary-actions .btn {
+    min-height: 34px !important;
+    padding: 5px 8px !important;
+    font-size: 11.5px !important;
+    font-weight: 700 !important;
+    white-space: nowrap !important;
+  }
+  #teamsPanelBody {
+    display: none;
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px solid var(--border);
+  }
+  #teamsPanelBody.mobile-open {
+    display: block !important;
+  }
+  #teamsPanelBody .panel-title {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 6px !important;
+  }
+  #teamsPanelBody .panel-title .toolbar {
+    display: grid !important;
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 6px !important;
+    width: 100% !important;
+  }
+  #teamsPanelBody .panel-title .toolbar .btn {
+    justify-content: center !important;
+    min-height: 38px !important;
+    font-size: 12px !important;
+  }
+  .cal-auto-strip {
+    display: grid !important;
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 6px !important;
+  }
+  .cal-auto-strip label {
+    grid-column: 1 / -1 !important;
+    padding-top: 2px;
+  }
+  .teams-multi-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 8px !important;
+  }
+  .teams-multi-grid .field:first-child {
+    grid-column: 1 / -1 !important;
+  }
+
+  /* 4. Full-width balanced line jump tabs & better table legibility */
+  #mobileLineJumpBar {
+    display: flex !important;
+    gap: 5px !important;
+    padding: 5px !important;
+    overflow-x: hidden !important;
+    margin-bottom: 6px !important;
+  }
+  #mobileLineJumpBar .jump-pill {
+    flex: 1 1 0 !important;
+    min-width: 0 !important;
+    min-height: 38px !important;
+    padding: 4px 2px !important;
+    font-size: 12px !important;
+    font-weight: 700 !important;
+    text-align: center !important;
+    justify-content: center !important;
+    border-radius: 7px !important;
+  }
+  #partePrintable {
+    padding: 3px !important;
+  }
+  .excel-sheet .excel-header-r1 td,
+  .excel-sheet .excel-header-r2 td {
+    padding: 2px 4px !important;
+  }
+  .excel-data-row td {
+    height: 44px !important;
+  }
+  .puesto-sticky {
+    width: 112px !important;
+    min-width: 112px !important;
+    max-width: 112px !important;
+    font-size: 12px !important;
+    padding: 3px 5px !important;
+  }
+  .cell-btn, .cell-code-btn {
+    min-height: 40px !important;
+    font-size: 12.5px !important;
+    line-height: 1.15 !important;
+  }
+}
 </style>
 <style id="dynamicPrintOrientation">@page { size: A4 landscape; margin: 4mm; }  .person-row { cursor: pointer; transition: background 0.12s ease; }
   .person-row:hover td { background: rgba(146, 208, 80, 0.12) !important; }
@@ -604,7 +861,8 @@
         <text x="40" y="32" font-family="system-ui, -apple-system, 'Segoe UI', Arial, sans-serif" font-size="7.3" font-weight="700" fill="#9AA9C2" letter-spacing="1.15">SAINT-GOBAIN</text>
       </svg>
       <div>
-        <h1>Parte de Producción por Turno <span class="ver-pill">v19</span></h1>
+        <div class="brand-title-wrap"><span class="ver-pill mobile-only-flex" style="font-size:11px;padding:2px 7px;">v20</span></div>
+        <h1>Parte de Producción por Turno <span class="ver-pill">v20</span></h1>
         <div class="save-meta">
           <span class="dot-ok"></span>
           <span id="saveStatus">100% Offline · Guardado inicial</span>
@@ -612,17 +870,24 @@
           <button id="btnChangeFile" class="hidden" style="border:none;background:transparent;color:#38bdf8;font-size:11px;padding:0 2px;text-decoration:underline;" onclick="chooseNewSaveFile()">Cambiar archivo</button>
         </div>
       </div>
+      <button type="button" class="mobile-help-btn" onclick="openManualModal()" title="Ayuda" aria-label="Ayuda">?</button>
     </div>
     <div class="toolbar" id="topbarToolbar">
       <button class="btn btn-active" id="modeParteBtn" onclick="switchMode('parte');">Parte Diario</button>
       <button class="btn" id="modeMasterBtn" onclick="switchMode('master');">Equipos y Personal</button>
-      <button class="btn" onclick="triggerLoadExcel();" title="Úsalo para recuperar tus días y tu plantilla si se borró la caché o cambias de ordenador">Cargar Excel guardado</button>
+      <button class="btn" id="btnLoadExcelTop" onclick="triggerLoadExcel();" title="Úsalo para recuperar tus días y tu plantilla si se borró la caché o cambias de ordenador">Cargar Excel guardado</button>
       <input type="file" id="hiddenXlsxInput" accept=".xlsx" style="display:none;" onchange="handleImportXlsx(event)">
-      <button class="btn btn-primary" onclick="saveCurrentDay(false);">Guardar día</button>
-      <button class="btn btn-green" onclick="exportWorkbookXlsx();">Guardar en Excel</button>
-      <button class="btn" onclick="compartirExcel();" title="Enviar Excel a OneDrive, correo o WhatsApp">Compartir Excel</button>
-      <button class="btn btn-yellow" onclick="printSheet();">Imprimir A4</button>
-      <button class="btn" onclick="openManualModal()" title="Ayuda rápida de uso">? Ayuda</button>
+      <button class="btn btn-primary" id="btnSaveDayTop" onclick="saveCurrentDay(false);">Guardar día</button>
+      <button class="btn btn-green" id="btnSaveExcelTop" onclick="exportWorkbookXlsx();">Guardar en Excel</button>
+      <button class="btn" id="btnShareExcelTop" onclick="compartirExcel();" title="Enviar Excel a OneDrive, correo o WhatsApp">Compartir Excel</button>
+      <button class="btn btn-yellow" id="btnPrintA4Top" onclick="printSheet();">Imprimir A4</button>
+      <button class="btn" id="btnHelpDesktopTop" onclick="openManualModal()" title="Ayuda rápida de uso">? Ayuda</button>
+    </div>
+    <div class="mobile-row3-actions mobile-only-flex">
+      <button type="button" class="btn" onclick="triggerLoadExcel();">Cargar</button>
+      <button type="button" class="btn btn-primary" onclick="saveCurrentDay(false);">Guardar día</button>
+      <button type="button" class="btn btn-green" onclick="exportWorkbookXlsx();">Guardar Excel</button>
+      <button type="button" class="btn mobile-more-btn" onclick="openMobileMoreModal();">Más ▾</button>
     </div>
   </div>
 </header>
@@ -642,14 +907,22 @@
         <input type="month" id="monthPickerInput" class="month-picker-hidden" onchange="onMonthPickerChange(this.value)">
       </div>
       <button type="button" class="month-nav-btn" onclick="stepMonth(1)" title="Mes siguiente">›</button>
-      <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+      <div id="monthBarActions" style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
         <button type="button" id="btnPickYearDir" class="btn btn-sm hidden" onclick="chooseRootYearDirectory()" title="Elegir carpeta raíz para guardar YYYY/Parte_Produccion_YYYY-MM.xlsx">Carpeta por año (PC)</button>
         <button type="button" id="btnExportYearZip" class="btn btn-sm" onclick="exportYearZip()" title="Descargar un ZIP con todos los meses guardados del año activo">Exportar año (ZIP)</button>
       </div>
     </div>
     <div class="sheet-tabs-bar no-print" id="sheetTabsBar"></div>
 
-    <div class="panel no-print">
+    <div class="panel no-print teams-panel-wrap">
+      <div class="mobile-teams-summary" id="mobileTeamsSummaryBar">
+        <div class="mobile-teams-summary-text" id="mobileTeamsSummaryText" onclick="toggleMobileTeamsPanel()">—</div>
+        <div class="mobile-teams-summary-actions">
+          <button type="button" class="btn btn-primary" onclick="openNewSheetModal()">+ Nuevo</button>
+          <button type="button" class="btn" id="btnToggleTeamsMobile" onclick="toggleMobileTeamsPanel()">Equipos ▾</button>
+        </div>
+      </div>
+      <div id="teamsPanelBody">
       <div class="panel-title">
         <span>Selección rápida de equipos — Pestaña: <strong id="activeTabLabel" style="color:var(--excel-green);">-</strong></span>
         <div class="toolbar">
@@ -662,7 +935,7 @@
           <button class="btn btn-sm btn-green" onclick="applyAllTeamSelections()">Autorrellenar equipos</button>
         </div>
       </div>
-      <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px;padding:7px 9px;background:#0f172a;border:1px solid #334155;border-radius:8px;">
+      <div class="cal-auto-strip" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px;padding:7px 9px;background:#0f172a;border:1px solid #334155;border-radius:8px;">
         <button type="button" class="btn btn-sm btn-primary" onclick="applyCalendarTeamsForActiveSheet()">📅 Cargar equipos por fecha</button>
         <button type="button" class="btn btn-sm" onclick="openCalMapModal()">Mapear T-1/T-2/T-3</button>
         <label style="display:inline-flex;align-items:center;gap:6px;font-size:12px;color:#cbd5e1;cursor:pointer;">
@@ -678,6 +951,7 @@
         <div class="field"><label>Roca</label><button type="button" class="mt-trigger" id="mtBtn_linea_roca" onclick="toggleMultiTeamPanel('linea_roca')"><span id="mtVal_linea_roca" class="mt-trigger-empty">—</span><span>▾</span></button></div>
       </div>
 
+      </div>
     </div>
 
     <div id="mobileCardsView" class="no-print"></div>
@@ -1061,6 +1335,24 @@
   </div>
 </div>
 
+<div id="modalMobileMore" class="modal-backdrop">
+  <div class="modal" style="max-width:420px;">
+    <div class="modal-head">
+      <h3>Más opciones</h3>
+      <button class="btn btn-sm" onclick="closeModal('modalMobileMore')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="more-menu-list">
+        <div class="more-menu-meta" id="mobileMoreFileMeta">Archivo mensual: <strong>—</strong></div>
+        <button type="button" class="btn btn-green" style="justify-content:center;min-height:44px;" onclick="closeModal('modalMobileMore'); compartirExcel();">Compartir Excel</button>
+        <button type="button" class="btn btn-yellow" style="justify-content:center;min-height:44px;" onclick="closeModal('modalMobileMore'); printSheet();">Imprimir A4</button>
+        <button type="button" class="btn" style="justify-content:center;min-height:44px;" onclick="closeModal('modalMobileMore'); exportYearZip();">Exportar año (ZIP)</button>
+        <button type="button" class="btn" id="mobileMoreChangeFileBtn" style="justify-content:center;min-height:44px;" onclick="closeModal('modalMobileMore'); chooseNewSaveFile();">Cambiar archivo</button>
+      </div>
+    </div>
+  </div>
+</div>
+
 <div id="modalManual" class="modal-backdrop">
   <div class="modal" style="max-width:680px;">
     <div class="modal-head">
@@ -1135,7 +1427,7 @@
 <div id="toastContainer"></div>
 
 <script>
-const STORAGE_KEY = 'parte_prod_offline_v19';
+const STORAGE_KEY = 'parte_prod_offline_v20';
 const VIEW_MODE_KEY = 'parte_prod_offline_v13_viewmode';
 const INITIAL_DATA = {"plantillaList": [], "rtfList": [], "carretillerosList": [], "turnosList": ["Mañana", "Tarde", "Noche"], "codigosList": [{"code": "062", "desc": ""}, {"code": "061", "desc": ""}, {"code": "060", "desc": "Fundidor Roca"}, {"code": "058", "desc": "Fibrador Roca"}, {"code": "072", "desc": ""}, {"code": "071", "desc": ""}, {"code": "070", "desc": ""}, {"code": "075", "desc": "CPL Roca"}, {"code": "074", "desc": ""}, {"code": "029", "desc": ""}, {"code": "019", "desc": ""}, {"code": "067", "desc": ""}, {"code": "030", "desc": "Control Roca"}, {"code": "012", "desc": ""}, {"code": "011", "desc": ""}, {"code": "015", "desc": "Ayudante Roca"}, {"code": "026", "desc": ""}, {"code": "047", "desc": ""}, {"code": "049", "desc": ""}, {"code": "048", "desc": ""}, {"code": "050", "desc": "Op. Esp. Roca"}, {"code": "098", "desc": "Supl. M.O. Roca 1 Op."}, {"code": "099", "desc": "Supl. M.O. Roca +1 Op."}, {"code": "068", "desc": ""}, {"code": "090", "desc": ""}, {"code": "084", "desc": ""}, {"code": "045", "desc": ""}, {"code": "014", "desc": ""}, {"code": "046", "desc": "Carretillero B"}, {"code": "013", "desc": "Carretillero E"}, {"code": "016", "desc": "Carretillero Relevo / Bocadillo"}, {"code": "51", "desc": "Carretillero Roca"}, {"code": "020", "desc": ""}, {"code": "027", "desc": ""}, {"code": "125", "desc": "Formación Roca"}, {"code": "120", "desc": "Formación TEL"}, {"code": "40", "desc": "Exceso / Ausencia"}, {"code": "11/12", "desc": "Licencia Sindical"}, {"code": "1", "desc": ""}, {"code": "5", "desc": "Vacaciones"}, {"code": "6", "desc": ""}, {"code": "11", "desc": ""}, {"code": "19", "desc": ""}, {"code": "20", "desc": "Hora Extra Normal"}, {"code": "21", "desc": ""}], "rowPuestos": ["OTVC Fundidor", "OTVC Fibrador", "CPL Jefe de equipo", "OPL Control de Línea", "OEL Ayte. de Línea", "OEL Colocador 1", "OEL Enrolla/Embalad.", "OEL Multipack", "OEL Enfundadora", "Op. Especialista 1", "Op. Especialista 2", "Op. Especialista 3", "Carretilleros", "Carretilleros"], "teams": {"rtf": {"A1": {"code": "016", "name": ""}, "B1": {"code": "016", "name": ""}, "C1": {"code": "016", "name": ""}, "D1": {"code": "016", "name": ""}, "E": {"code": "016", "name": ""}, "JN": {"code": "016", "name": ""}, "LUIS": {"code": "016", "name": ""}}, "otvc": {"A1": {"fundidor": "", "fibrador": ""}, "A2": {"fundidor": "", "fibrador": ""}, "A1+A2": {"fundidor": "", "fibrador": ""}, "B1": {"fundidor": "", "fibrador": ""}, "B2": {"fundidor": "", "fibrador": ""}, "B1+B2": {"fundidor": "", "fibrador": ""}, "C1": {"fundidor": "", "fibrador": ""}, "C2": {"fundidor": "", "fibrador": ""}, "C1+C2": {"fundidor": "", "fibrador": ""}, "D1": {"fundidor": "", "fibrador": ""}, "D2": {"fundidor": "", "fibrador": ""}, "D1+D2": {"fundidor": "", "fibrador": ""}, "E": {"fundidor": "", "fibrador": ""}, "PARADA": {"fundidor": "", "fibrador": ""}}, "linea_b": {"names": ["B-1", "B-2", "B-3", "JN", "PARADA"], "data": {"B-1": {"CPL Jefe de equipo": "", "OPL Control de Línea": "", "OEL Ayte. de Línea": "", "OEL Colocador 1": "", "OEL Enrolla/Embalad.": "", "OEL Multipack": "", "OEL Enfundadora": "", "Op. Especialista 1": "", "Op. Especialista 2": "", "Op. Especialista 3": ""}, "B-2": {"CPL Jefe de equipo": "", "OPL Control de Línea": "", "OEL Ayte. de Línea": "", "OEL Colocador 1": "", "OEL Enrolla/Embalad.": "", "OEL Multipack": "", "OEL Enfundadora": "", "Op. Especialista 1": "", "Op. Especialista 2": "", "Op. Especialista 3": ""}, "B-3": {"CPL Jefe de equipo": "", "OPL Control de Línea": "", "OEL Ayte. de Línea": "", "OEL Colocador 1": "", "OEL Enrolla/Embalad.": "", "OEL Multipack": "", "OEL Enfundadora": "", "Op. Especialista 1": "", "Op. Especialista 2": "", "Op. Especialista 3": ""}, "JN": {"CPL Jefe de equipo": "", "OPL Control de Línea": "", "OEL Ayte. de Línea": "", "OEL Colocador 1": "", "OEL Enrolla/Embalad.": "", "OEL Multipack": "", "OEL Enfundadora": "", "Op. Especialista 1": "", "Op. Especialista 2": "", "Op. Especialista 3": ""}, "PARADA": {"CPL Jefe de equipo": "", "OPL Control de Línea": "", "OEL Ayte. de Línea": "", "OEL Colocador 1": "", "OEL Enrolla/Embalad.": "", "OEL Multipack": "", "OEL Enfundadora": "", "Op. Especialista 1": "", "Op. Especialista 2": "", "Op. Especialista 3": ""}}}, "linea_e": {"names": ["Ninguno", "A-1", "A-2", "B-1", "B-2", "C-1", "C-2", "D-1", "D-2", "E", "PARADA"], "data": {"Ninguno": {"CPL Jefe de equipo": "", "OPL Control de Línea": "", "OEL Ayte. de Línea": "", "OEL Colocador 1": "", "OEL Enrolla/Embalad.": "", "OEL Multipack": "", "OEL Enfundadora": "", "Op. Especialista 1": "", "Op. Especialista 2": "", "Op. Especialista 3": ""}, "A-1": {"CPL Jefe de equipo": "", "OPL Control de Línea": "", "OEL Ayte. de Línea": "", "OEL Colocador 1": "", "OEL Enrolla/Embalad.": "", "OEL Multipack": "", "OEL Enfundadora": "", "Op. Especialista 1": "", "Op. Especialista 2": "", "Op. Especialista 3": ""}, "A-2": {"CPL Jefe de equipo": "", "OPL Control de Línea": "", "OEL Ayte. de Línea": "", "OEL Colocador 1": "", "OEL Enrolla/Embalad.": "", "OEL Multipack": "", "OEL Enfundadora": "", "Op. Especialista 1": "", "Op. Especialista 2": "", "Op. Especialista 3": ""}, "B-1": {"CPL Jefe de equipo": "", "OPL Control de Línea": "", "OEL Ayte. de Línea": "", "OEL Colocador 1": "", "OEL Enrolla/Embalad.": "", "OEL Multipack": "", "OEL Enfundadora": "", "Op. Especialista 1": "", "Op. Especialista 2": "", "Op. Especialista 3": ""}, "B-2": {"CPL Jefe de equipo": "", "OPL Control de Línea": "", "OEL Ayte. de Línea": "", "OEL Colocador 1": "", "OEL Enrolla/Embalad.": "", "OEL Multipack": "", "OEL Enfundadora": "", "Op. Especialista 1": "", "Op. Especialista 2": "", "Op. Especialista 3": ""}, "C-1": {"CPL Jefe de equipo": "", "OPL Control de Línea": "", "OEL Ayte. de Línea": "", "OEL Colocador 1": "", "OEL Enrolla/Embalad.": "", "OEL Multipack": "", "OEL Enfundadora": "", "Op. Especialista 1": "", "Op. Especialista 2": "", "Op. Especialista 3": ""}, "C-2": {"CPL Jefe de equipo": "", "OPL Control de Línea": "", "OEL Ayte. de Línea": "", "OEL Colocador 1": "", "OEL Enrolla/Embalad.": "", "OEL Multipack": "", "OEL Enfundadora": "", "Op. Especialista 1": "", "Op. Especialista 2": "", "Op. Especialista 3": ""}, "D-1": {"CPL Jefe de equipo": "", "OPL Control de Línea": "", "OEL Ayte. de Línea": "", "OEL Colocador 1": "", "OEL Enrolla/Embalad.": "", "OEL Multipack": "", "OEL Enfundadora": "", "Op. Especialista 1": "", "Op. Especialista 2": "", "Op. Especialista 3": ""}, "D-2": {"CPL Jefe de equipo": "", "OPL Control de Línea": "", "OEL Ayte. de Línea": "", "OEL Colocador 1": "", "OEL Enrolla/Embalad.": "", "OEL Multipack": "", "OEL Enfundadora": "", "Op. Especialista 1": "", "Op. Especialista 2": "", "Op. Especialista 3": ""}, "E": {"CPL Jefe de equipo": "", "OPL Control de Línea": "", "OEL Ayte. de Línea": "", "OEL Colocador 1": "", "OEL Enrolla/Embalad.": "", "OEL Multipack": "", "OEL Enfundadora": "", "Op. Especialista 1": "", "Op. Especialista 2": "", "Op. Especialista 3": ""}, "PARADA": {"CPL Jefe de equipo": "", "OPL Control de Línea": "", "OEL Ayte. de Línea": "", "OEL Colocador 1": "", "OEL Enrolla/Embalad.": "", "OEL Multipack": "", "OEL Enfundadora": "", "Op. Especialista 1": "", "Op. Especialista 2": "", "Op. Especialista 3": ""}}}, "linea_roca": {"names": ["Ninguno", "A-1", "A-2", "B-1", "B-2", "C-1", "C-2", "D-1", "D-2", "E", "PARADA"], "data": {"Ninguno": {"OTVC Fundidor": "", "OTVC Fibrador": "", "CPL Jefe de equipo": "", "OPL Control de Línea": "", "OEL Ayte. de Línea": "", "OEL Colocador 1": "", "OEL Enrolla/Embalad.": "", "OEL Multipack": "", "OEL Enfundadora": "", "Op. Especialista 1": "", "Op. Especialista 2": "", "Op. Especialista 3": ""}, "A-1": {"OTVC Fundidor": "", "OTVC Fibrador": "", "CPL Jefe de equipo": "", "OPL Control de Línea": "", "OEL Ayte. de Línea": "", "OEL Colocador 1": "", "OEL Enrolla/Embalad.": "", "OEL Multipack": "", "OEL Enfundadora": "", "Op. Especialista 1": "", "Op. Especialista 2": "", "Op. Especialista 3": ""}, "A-2": {"OTVC Fundidor": "", "OTVC Fibrador": "", "CPL Jefe de equipo": "", "OPL Control de Línea": "", "OEL Ayte. de Línea": "", "OEL Colocador 1": "", "OEL Enrolla/Embalad.": "", "OEL Multipack": "", "OEL Enfundadora": "", "Op. Especialista 1": "", "Op. Especialista 2": "", "Op. Especialista 3": ""}, "B-1": {"OTVC Fundidor": "", "OTVC Fibrador": "", "CPL Jefe de equipo": "", "OPL Control de Línea": "", "OEL Ayte. de Línea": "", "OEL Colocador 1": "", "OEL Enrolla/Embalad.": "", "OEL Multipack": "", "OEL Enfundadora": "", "Op. Especialista 1": "", "Op. Especialista 2": "", "Op. Especialista 3": ""}, "B-2": {"OTVC Fundidor": "", "OTVC Fibrador": "", "CPL Jefe de equipo": "", "OPL Control de Línea": "", "OEL Ayte. de Línea": "", "OEL Colocador 1": "", "OEL Enrolla/Embalad.": "", "OEL Multipack": "", "OEL Enfundadora": "", "Op. Especialista 1": "", "Op. Especialista 2": "", "Op. Especialista 3": ""}, "C-1": {"OTVC Fundidor": "", "OTVC Fibrador": "", "CPL Jefe de equipo": "", "OPL Control de Línea": "", "OEL Ayte. de Línea": "", "OEL Colocador 1": "", "OEL Enrolla/Embalad.": "", "OEL Multipack": "", "OEL Enfundadora": "", "Op. Especialista 1": "", "Op. Especialista 2": "", "Op. Especialista 3": ""}, "C-2": {"OTVC Fundidor": "", "OTVC Fibrador": "", "CPL Jefe de equipo": "", "OPL Control de Línea": "", "OEL Ayte. de Línea": "", "OEL Colocador 1": "", "OEL Enrolla/Embalad.": "", "OEL Multipack": "", "OEL Enfundadora": "", "Op. Especialista 1": "", "Op. Especialista 2": "", "Op. Especialista 3": ""}, "D-1": {"OTVC Fundidor": "", "OTVC Fibrador": "", "CPL Jefe de equipo": "", "OPL Control de Línea": "", "OEL Ayte. de Línea": "", "OEL Colocador 1": "", "OEL Enrolla/Embalad.": "", "OEL Multipack": "", "OEL Enfundadora": "", "Op. Especialista 1": "", "Op. Especialista 2": "", "Op. Especialista 3": ""}, "D-2": {"OTVC Fundidor": "", "OTVC Fibrador": "", "CPL Jefe de equipo": "", "OPL Control de Línea": "", "OEL Ayte. de Línea": "", "OEL Colocador 1": "", "OEL Enrolla/Embalad.": "", "OEL Multipack": "", "OEL Enfundadora": "", "Op. Especialista 1": "", "Op. Especialista 2": "", "Op. Especialista 3": ""}, "E": {"OTVC Fundidor": "", "OTVC Fibrador": "", "CPL Jefe de equipo": "", "OPL Control de Línea": "", "OEL Ayte. de Línea": "", "OEL Colocador 1": "", "OEL Enrolla/Embalad.": "", "OEL Multipack": "", "OEL Enfundadora": "", "Op. Especialista 1": "", "Op. Especialista 2": "", "Op. Especialista 3": ""}, "PARADA": {"OTVC Fundidor": "", "OTVC Fibrador": "", "CPL Jefe de equipo": "", "OPL Control de Línea": "", "OEL Ayte. de Línea": "", "OEL Colocador 1": "", "OEL Enrolla/Embalad.": "", "OEL Multipack": "", "OEL Enfundadora": "", "Op. Especialista 1": "", "Op. Especialista 2": "", "Op. Especialista 3": ""}}}, "coquillas": {"names": ["Ninguno", "COQ-1", "COQ-2", "COQ-3", "PARADA"], "data": {"Ninguno": {"CPL Jefe de equipo": "", "OPL Control de Línea": "", "OEL Ayte. de Línea": "", "OEL Colocador 1": "", "OEL Enrolla/Embalad.": "", "OEL Multipack": "", "OEL Enfundadora": "", "Op. Especialista 1": "", "Op. Especialista 2": "", "Op. Especialista 3": ""}, "COQ-1": {"CPL Jefe de equipo": "", "OPL Control de Línea": "", "OEL Ayte. de Línea": "", "OEL Colocador 1": "", "OEL Enrolla/Embalad.": "", "OEL Multipack": "", "OEL Enfundadora": "", "Op. Especialista 1": "", "Op. Especialista 2": "", "Op. Especialista 3": ""}, "COQ-2": {"CPL Jefe de equipo": "", "OPL Control de Línea": "", "OEL Ayte. de Línea": "", "OEL Colocador 1": "", "OEL Enrolla/Embalad.": "", "OEL Multipack": "", "OEL Enfundadora": "", "Op. Especialista 1": "", "Op. Especialista 2": "", "Op. Especialista 3": ""}, "COQ-3": {"CPL Jefe de equipo": "", "OPL Control de Línea": "", "OEL Ayte. de Línea": "", "OEL Colocador 1": "", "OEL Enrolla/Embalad.": "", "OEL Multipack": "", "OEL Enfundadora": "", "Op. Especialista 1": "", "Op. Especialista 2": "", "Op. Especialista 3": ""}, "PARADA": {"CPL Jefe de equipo": "", "OPL Control de Línea": "", "OEL Ayte. de Línea": "", "OEL Colocador 1": "", "OEL Enrolla/Embalad.": "", "OEL Multipack": "", "OEL Enfundadora": "", "Op. Especialista 1": "", "Op. Especialista 2": "", "Op. Especialista 3": ""}}}}, "sheetOrder": ["PLANTILLA"], "sheets": {"PLANTILLA": {"turno": "Mañana", "fecha": "", "rtfCode": "016", "rtfName": "", "teams": {"rtf": "", "otvc": "", "linea_b": "", "linea_e": "", "linea_e_sup": "", "coquillas": "", "roca": "", "roca_sup": "", "car_b": "", "car_e": "", "car_coq": "", "car_roca1": "", "car_roca2": "", "fibrador": ""}, "rows": [{"puesto": "OTVC Fundidor", "lb": {"c": "062", "n": "", "a": ""}, "le": {"c": "", "n": "", "a": ""}, "coq": {"c": "", "n": "", "a": ""}, "roca": {"c": "060", "n": "", "a": ""}, "form": {"c": "125", "n": "", "a": ""}}, {"puesto": "OTVC Fibrador", "lb": {"c": "061", "n": "", "a": ""}, "le": {"c": "", "n": "", "a": ""}, "coq": {"c": "", "n": "", "a": ""}, "roca": {"c": "058", "n": "", "a": ""}, "form": {"c": "125", "n": "", "a": ""}}, {"puesto": "CPL Jefe de equipo", "lb": {"c": "072", "n": "", "a": ""}, "le": {"c": "071", "n": "", "a": ""}, "coq": {"c": "070", "n": "", "a": ""}, "roca": {"c": "075", "n": "", "a": ""}, "form": {"c": "125", "n": "", "a": ""}}, {"puesto": "OPL Control de Línea", "lb": {"c": "029", "n": "", "a": ""}, "le": {"c": "019", "n": "", "a": ""}, "coq": {"c": "067", "n": "", "a": ""}, "roca": {"c": "030", "n": "", "a": ""}, "form": {"c": "6", "n": "", "a": ""}}, {"puesto": "OEL Ayte. de Línea", "lb": {"c": "012", "n": "", "a": ""}, "le": {"c": "011", "n": "", "a": ""}, "coq": {"c": "", "n": "", "a": ""}, "roca": {"c": "015", "n": "", "a": ""}, "form": {"c": "5", "n": "", "a": ""}}, {"puesto": "OEL Colocador 1", "lb": {"c": "026", "n": "", "a": ""}, "le": {"c": "", "n": "", "a": ""}, "coq": {"c": "", "n": "", "a": ""}, "roca": {"c": "", "n": "", "a": ""}, "form": {"c": "11", "n": "", "a": ""}}, {"puesto": "OEL Enrolla/Embalad.", "lb": {"c": "047", "n": "", "a": ""}, "le": {"c": "049", "n": "", "a": ""}, "coq": {"c": "", "n": "", "a": ""}, "roca": {"c": "050", "n": "", "a": ""}, "form": {"c": "1", "n": "", "a": ""}}, {"puesto": "OEL Multipack", "lb": {"c": "047", "n": "", "a": ""}, "le": {"c": "049", "n": "", "a": ""}, "coq": {"c": "", "n": "", "a": ""}, "roca": {"c": "050", "n": "", "a": ""}, "form": {"c": "5", "n": "", "a": ""}}, {"puesto": "OEL Enfundadora", "lb": {"c": "047", "n": "", "a": ""}, "le": {"c": "049", "n": "", "a": ""}, "coq": {"c": "048", "n": "", "a": ""}, "roca": {"c": "098", "n": "", "a": ""}, "form": {"c": "5", "n": "", "a": ""}}, {"puesto": "Op. Especialista 1", "lb": {"c": "", "n": "", "a": ""}, "le": {"c": "", "n": "", "a": ""}, "coq": {"c": "068", "n": "", "a": ""}, "roca": {"c": "", "n": "", "a": ""}, "form": {"c": "40", "n": "", "a": ""}}, {"puesto": "Op. Especialista 2", "lb": {"c": "", "n": "", "a": ""}, "le": {"c": "", "n": "", "a": ""}, "coq": {"c": "", "n": "", "a": ""}, "roca": {"c": "090", "n": "", "a": ""}, "form": {"c": "5", "n": "", "a": ""}}, {"puesto": "Op. Especialista 3", "lb": {"c": "", "n": "", "a": ""}, "le": {"c": "", "n": "", "a": ""}, "coq": {"c": "", "n": "", "a": ""}, "roca": {"c": "", "n": "", "a": ""}, "form": {"c": "5", "n": "", "a": ""}}, {"puesto": "Carretilleros", "lb": {"c": "", "n": "", "a": ""}, "le": {"c": "", "n": "", "a": ""}, "coq": {"c": "", "n": "", "a": ""}, "roca": {"c": "", "n": "", "a": ""}, "form": {"c": "1", "n": "", "a": ""}}, {"puesto": "Carretilleros", "lb": {"c": "046", "n": "", "a": ""}, "le": {"c": "013", "n": "", "a": ""}, "coq": {"c": "016", "n": "", "a": ""}, "roca": {"c": "51", "n": "", "a": ""}, "form": {"c": "5", "n": "", "a": ""}}], "highlights": {}, "obs": {"personal": "", "linea_b": "", "linea_e": "", "linea_c": "", "aguas": "", "encolado": "", "roca": ""}, "hlHeader": {"n3": false, "o3": false}, "formGreen": {}}}};
 
@@ -1411,6 +1703,54 @@ function migrateLegacyToMonthly(p) {
   activeBucket.activeSheet = p.activeSheet;
   return p;
 }
+
+function toggleMobileTeamsPanel(forceOpen) {
+  const body = document.getElementById('teamsPanelBody');
+  const btn = document.getElementById('btnToggleTeamsMobile');
+  if (!body) return;
+  const open = (typeof forceOpen === 'boolean') ? forceOpen : !body.classList.contains('mobile-open');
+  body.classList.toggle('mobile-open', open);
+  if (btn) btn.textContent = open ? 'Equipos ▴' : 'Equipos ▾';
+}
+function updateMobileTeamsSummary() {
+  const el = document.getElementById('mobileTeamsSummaryText');
+  if (!el || !state || !state.sheets) return;
+  const sh = state.sheets[state.activeSheet];
+  const t = (sh && sh.teams) ? sh.teams : {};
+  const arrStr = (v) => Array.isArray(v) ? v.filter(x => x && x !== 'Ninguno').join(', ') : (v && v !== 'Ninguno' ? String(v) : '');
+  const parts = [];
+  const b = arrStr(t.linea_b);
+  const e = arrStr(t.linea_e);
+  const r = arrStr(t.linea_roca);
+  const c = arrStr(t.coquillas);
+  if (b) parts.push(`B: ${b}`);
+  if (e && e === r) parts.push(`E/R: ${e}`);
+  else {
+    if (e) parts.push(`E: ${e}`);
+    if (r) parts.push(`R: ${r}`);
+  }
+  if (c) parts.push(`Coq: ${c}`);
+  const summary = parts.length ? parts.join(' · ') : 'Sin equipos asignados';
+  el.innerHTML = `<strong>${state.activeSheet || '-'}</strong> · ${summary}`;
+}
+function openMobileMoreModal() {
+  const meta = document.getElementById('mobileMoreFileMeta');
+  const chBtn = document.getElementById('mobileMoreChangeFileBtn');
+  if (meta) {
+    const ym = (state && state.activeMonth) || currentYearMonth();
+    const fn = getMonthlyExcelFilename(ym);
+    const h = getLinkedFileHandle(ym);
+    const saved = (state && state.lastSaved) ? state.lastSaved : '—';
+    const fileLabel = h ? h.name : fn;
+    meta.innerHTML = `Archivo mensual: <strong>${fileLabel}</strong><br>Guardado local: ${saved}`;
+  }
+  if (chBtn) {
+    if (typeof window !== 'undefined' && window.showSaveFilePicker) chBtn.classList.remove('hidden');
+    else chBtn.classList.add('hidden');
+  }
+  openModal('modalMobileMore');
+}
+
 function renderMonthBar() {
   const lbl = document.getElementById('activeMonthLabel');
   const cnt = document.getElementById('activeMonthCount');
@@ -1432,6 +1772,7 @@ function renderMonthBar() {
     }
   }
   if (typeof updateLinkedFileUI === 'function') updateLinkedFileUI();
+  if (typeof updateMobileTeamsSummary === 'function') updateMobileTeamsSummary();
 }
 function switchToMonth(ym, opts) {
   const target = extractYearMonth(ym);
@@ -1485,7 +1826,7 @@ function defaultState() {
 
 let state = (() => {
   try {
-    const keys = [STORAGE_KEY, 'parte_prod_offline_v18', 'parte_prod_offline_v17', 'parte_prod_offline_v16', 'parte_prod_offline_v15', 'parte_prod_offline_v14'];
+    const keys = [STORAGE_KEY, 'parte_prod_offline_v19', 'parte_prod_offline_v18', 'parte_prod_offline_v17', 'parte_prod_offline_v16', 'parte_prod_offline_v15', 'parte_prod_offline_v14'];
     for (const k of keys) {
       const raw = localStorage.getItem(k);
       if (!raw) continue;
@@ -4255,7 +4596,7 @@ function deleteCodigo(i) { state.codigosList.splice(i,1); renderMasterAll(); per
 function exportBackupJSON() {
   const b = new Blob([JSON.stringify(state, null, 2)], { type:'application/json' });
   const u = URL.createObjectURL(b);
-  const a = document.createElement('a'); a.href = u; a.download = `Copia_Parte_Produccion_v19_${todayISO()}.json`;
+  const a = document.createElement('a'); a.href = u; a.download = `Copia_Parte_Produccion_v20_${todayISO()}.json`;
   document.body.appendChild(a); a.click(); setTimeout(() => { a.remove(); URL.revokeObjectURL(u); }, 100);
   toast('Copia JSON descargada', 'ok');
 }
