@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Parte de Producción por Turno v20 (Offline)</title>
+<title>Parte de Producción por Turno v21 (Offline)</title>
 <style>
   :root {
     color-scheme: dark;
@@ -861,8 +861,8 @@
         <text x="40" y="32" font-family="system-ui, -apple-system, 'Segoe UI', Arial, sans-serif" font-size="7.3" font-weight="700" fill="#9AA9C2" letter-spacing="1.15">SAINT-GOBAIN</text>
       </svg>
       <div>
-        <div class="brand-title-wrap"><span class="ver-pill mobile-only-flex" style="font-size:11px;padding:2px 7px;">v20</span></div>
-        <h1>Parte de Producción por Turno <span class="ver-pill">v20</span></h1>
+        <div class="brand-title-wrap"><span class="ver-pill mobile-only-flex" style="font-size:11px;padding:2px 7px;">v21</span></div>
+        <h1>Parte de Producción por Turno <span class="ver-pill">v21</span></h1>
         <div class="save-meta">
           <span class="dot-ok"></span>
           <span id="saveStatus">100% Offline · Guardado inicial</span>
@@ -937,7 +937,7 @@
       </div>
       <div class="cal-auto-strip" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px;padding:7px 9px;background:#0f172a;border:1px solid #334155;border-radius:8px;">
         <button type="button" class="btn btn-sm btn-primary" onclick="applyCalendarTeamsForActiveSheet()">📅 Cargar equipos por fecha</button>
-        <button type="button" class="btn btn-sm" onclick="openCalMapModal()">Mapear T-1/T-2/T-3</button>
+        <button type="button" class="btn btn-sm" onclick="openCalMapModal()">Mapear equipos / RTF</button>
         <label style="display:inline-flex;align-items:center;gap:6px;font-size:12px;color:#cbd5e1;cursor:pointer;">
           <input type="checkbox" id="chkCalAuto" style="width:16px;height:16px;accent-color:#92D050;" onchange="toggleCalAutoApply(this.checked)">
           <span>Auto al cambiar fecha/turno</span>
@@ -1399,16 +1399,16 @@
 </div>
 
 <div id="modalCalMap" class="modal-backdrop">
-  <div class="modal" style="max-width:440px;">
+  <div class="modal" style="max-width:520px;">
     <div class="modal-head">
-      <h3>Equivalencia Calendario 3 Turnos (Línea B)</h3>
+      <h3>Mapear equipos y Responsables (RTF)</h3>
       <button class="btn btn-sm" onclick="closeModal('modalCalMap')">✕</button>
     </div>
-    <div class="modal-body">
-      <p style="margin:0 0 10px;font-size:12.5px;color:#cbd5e1;">
-        El calendario <strong>3 Turnos 2027 LB</strong> nombra los equipos como <code>T-1</code>, <code>T-2</code> y <code>T-3</code>. Aquí puedes indicar qué equipo de tu plantilla corresponde a cada uno:
+    <div class="modal-body" style="max-height:70vh;overflow-y:auto;">
+      <p style="margin:0 0 8px;font-size:12.5px;color:#cbd5e1;">
+        <strong>1. Línea B (Calendario 3 Turnos):</strong> indica qué equipo corresponde a <code>T-1</code>, <code>T-2</code> y <code>T-3</code>.
       </p>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:center;">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:center;margin-bottom:14px;">
         <strong>T-1 (Calendario 3T)</strong>
         <select id="calMapT1" class="select"></select>
         <strong>T-2 (Calendario 3T)</strong>
@@ -1416,10 +1416,16 @@
         <strong>T-3 (Calendario 3T)</strong>
         <select id="calMapT3" class="select"></select>
       </div>
+      <div style="border-top:1px solid var(--border);padding-top:10px;margin-top:4px;">
+        <p style="margin:0 0 8px;font-size:12.5px;color:#cbd5e1;">
+          <strong>2. Responsable de Turno (RTF) por equipo:</strong> elige qué responsable lleva cada equipo. Al pulsar <em>Cargar equipos por fecha</em> se autorrellenará la casilla <strong>R. TURNO (RTF)</strong>.
+        </p>
+        <div id="calMapRtfGrid" style="display:grid;grid-template-columns:auto 1fr;gap:7px 10px;align-items:center;"></div>
+      </div>
     </div>
     <div class="modal-foot">
       <button class="btn" onclick="closeModal('modalCalMap')">Cancelar</button>
-      <button class="btn btn-green" onclick="saveCalMapModal()">Guardar mapeo</button>
+      <button class="btn btn-green" onclick="saveCalMapModal()">Guardar</button>
     </div>
   </div>
 </div>
@@ -1427,7 +1433,7 @@
 <div id="toastContainer"></div>
 
 <script>
-const STORAGE_KEY = 'parte_prod_offline_v20';
+const STORAGE_KEY = 'parte_prod_offline_v21';
 const VIEW_MODE_KEY = 'parte_prod_offline_v13_viewmode';
 const INITIAL_DATA = {"plantillaList": [], "rtfList": [], "carretillerosList": [], "turnosList": ["Mañana", "Tarde", "Noche"], "codigosList": [{"code": "062", "desc": ""}, {"code": "061", "desc": ""}, {"code": "060", "desc": "Fundidor Roca"}, {"code": "058", "desc": "Fibrador Roca"}, {"code": "072", "desc": ""}, {"code": "071", "desc": ""}, {"code": "070", "desc": ""}, {"code": "075", "desc": "CPL Roca"}, {"code": "074", "desc": ""}, {"code": "029", "desc": ""}, {"code": "019", "desc": ""}, {"code": "067", "desc": ""}, {"code": "030", "desc": "Control Roca"}, {"code": "012", "desc": ""}, {"code": "011", "desc": ""}, {"code": "015", "desc": "Ayudante Roca"}, {"code": "026", "desc": ""}, {"code": "047", "desc": ""}, {"code": "049", "desc": ""}, {"code": "048", "desc": ""}, {"code": "050", "desc": "Op. Esp. Roca"}, {"code": "098", "desc": "Supl. M.O. Roca 1 Op."}, {"code": "099", "desc": "Supl. M.O. Roca +1 Op."}, {"code": "068", "desc": ""}, {"code": "090", "desc": ""}, {"code": "084", "desc": ""}, {"code": "045", "desc": ""}, {"code": "014", "desc": ""}, {"code": "046", "desc": "Carretillero B"}, {"code": "013", "desc": "Carretillero E"}, {"code": "016", "desc": "Carretillero Relevo / Bocadillo"}, {"code": "51", "desc": "Carretillero Roca"}, {"code": "020", "desc": ""}, {"code": "027", "desc": ""}, {"code": "125", "desc": "Formación Roca"}, {"code": "120", "desc": "Formación TEL"}, {"code": "40", "desc": "Exceso / Ausencia"}, {"code": "11/12", "desc": "Licencia Sindical"}, {"code": "1", "desc": ""}, {"code": "5", "desc": "Vacaciones"}, {"code": "6", "desc": ""}, {"code": "11", "desc": ""}, {"code": "19", "desc": ""}, {"code": "20", "desc": "Hora Extra Normal"}, {"code": "21", "desc": ""}], "rowPuestos": ["OTVC Fundidor", "OTVC Fibrador", "CPL Jefe de equipo", "OPL Control de Línea", "OEL Ayte. de Línea", "OEL Colocador 1", "OEL Enrolla/Embalad.", "OEL Multipack", "OEL Enfundadora", "Op. Especialista 1", "Op. Especialista 2", "Op. Especialista 3", "Carretilleros", "Carretilleros"], "teams": {"rtf": {"A1": {"code": "016", "name": ""}, "B1": {"code": "016", "name": ""}, "C1": {"code": "016", "name": ""}, "D1": {"code": "016", "name": ""}, "E": {"code": "016", "name": ""}, "JN": {"code": "016", "name": ""}, "LUIS": {"code": "016", "name": ""}}, "otvc": {"A1": {"fundidor": "", "fibrador": ""}, "A2": {"fundidor": "", "fibrador": ""}, "A1+A2": {"fundidor": "", "fibrador": ""}, "B1": {"fundidor": "", "fibrador": ""}, "B2": {"fundidor": "", "fibrador": ""}, "B1+B2": {"fundidor": "", "fibrador": ""}, "C1": {"fundidor": "", "fibrador": ""}, "C2": {"fundidor": "", "fibrador": ""}, "C1+C2": {"fundidor": "", "fibrador": ""}, "D1": {"fundidor": "", "fibrador": ""}, "D2": {"fundidor": "", "fibrador": ""}, "D1+D2": {"fundidor": "", "fibrador": ""}, "E": {"fundidor": "", "fibrador": ""}, "PARADA": {"fundidor": "", "fibrador": ""}}, "linea_b": {"names": ["B-1", "B-2", "B-3", "JN", "PARADA"], "data": {"B-1": {"CPL Jefe de equipo": "", "OPL Control de Línea": "", "OEL Ayte. de Línea": "", "OEL Colocador 1": "", "OEL Enrolla/Embalad.": "", "OEL Multipack": "", "OEL Enfundadora": "", "Op. Especialista 1": "", "Op. Especialista 2": "", "Op. Especialista 3": ""}, "B-2": {"CPL Jefe de equipo": "", "OPL Control de Línea": "", "OEL Ayte. de Línea": "", "OEL Colocador 1": "", "OEL Enrolla/Embalad.": "", "OEL Multipack": "", "OEL Enfundadora": "", "Op. Especialista 1": "", "Op. Especialista 2": "", "Op. Especialista 3": ""}, "B-3": {"CPL Jefe de equipo": "", "OPL Control de Línea": "", "OEL Ayte. de Línea": "", "OEL Colocador 1": "", "OEL Enrolla/Embalad.": "", "OEL Multipack": "", "OEL Enfundadora": "", "Op. Especialista 1": "", "Op. Especialista 2": "", "Op. Especialista 3": ""}, "JN": {"CPL Jefe de equipo": "", "OPL Control de Línea": "", "OEL Ayte. de Línea": "", "OEL Colocador 1": "", "OEL Enrolla/Embalad.": "", "OEL Multipack": "", "OEL Enfundadora": "", "Op. Especialista 1": "", "Op. Especialista 2": "", "Op. Especialista 3": ""}, "PARADA": {"CPL Jefe de equipo": "", "OPL Control de Línea": "", "OEL Ayte. de Línea": "", "OEL Colocador 1": "", "OEL Enrolla/Embalad.": "", "OEL Multipack": "", "OEL Enfundadora": "", "Op. Especialista 1": "", "Op. Especialista 2": "", "Op. Especialista 3": ""}}}, "linea_e": {"names": ["Ninguno", "A-1", "A-2", "B-1", "B-2", "C-1", "C-2", "D-1", "D-2", "E", "PARADA"], "data": {"Ninguno": {"CPL Jefe de equipo": "", "OPL Control de Línea": "", "OEL Ayte. de Línea": "", "OEL Colocador 1": "", "OEL Enrolla/Embalad.": "", "OEL Multipack": "", "OEL Enfundadora": "", "Op. Especialista 1": "", "Op. Especialista 2": "", "Op. Especialista 3": ""}, "A-1": {"CPL Jefe de equipo": "", "OPL Control de Línea": "", "OEL Ayte. de Línea": "", "OEL Colocador 1": "", "OEL Enrolla/Embalad.": "", "OEL Multipack": "", "OEL Enfundadora": "", "Op. Especialista 1": "", "Op. Especialista 2": "", "Op. Especialista 3": ""}, "A-2": {"CPL Jefe de equipo": "", "OPL Control de Línea": "", "OEL Ayte. de Línea": "", "OEL Colocador 1": "", "OEL Enrolla/Embalad.": "", "OEL Multipack": "", "OEL Enfundadora": "", "Op. Especialista 1": "", "Op. Especialista 2": "", "Op. Especialista 3": ""}, "B-1": {"CPL Jefe de equipo": "", "OPL Control de Línea": "", "OEL Ayte. de Línea": "", "OEL Colocador 1": "", "OEL Enrolla/Embalad.": "", "OEL Multipack": "", "OEL Enfundadora": "", "Op. Especialista 1": "", "Op. Especialista 2": "", "Op. Especialista 3": ""}, "B-2": {"CPL Jefe de equipo": "", "OPL Control de Línea": "", "OEL Ayte. de Línea": "", "OEL Colocador 1": "", "OEL Enrolla/Embalad.": "", "OEL Multipack": "", "OEL Enfundadora": "", "Op. Especialista 1": "", "Op. Especialista 2": "", "Op. Especialista 3": ""}, "C-1": {"CPL Jefe de equipo": "", "OPL Control de Línea": "", "OEL Ayte. de Línea": "", "OEL Colocador 1": "", "OEL Enrolla/Embalad.": "", "OEL Multipack": "", "OEL Enfundadora": "", "Op. Especialista 1": "", "Op. Especialista 2": "", "Op. Especialista 3": ""}, "C-2": {"CPL Jefe de equipo": "", "OPL Control de Línea": "", "OEL Ayte. de Línea": "", "OEL Colocador 1": "", "OEL Enrolla/Embalad.": "", "OEL Multipack": "", "OEL Enfundadora": "", "Op. Especialista 1": "", "Op. Especialista 2": "", "Op. Especialista 3": ""}, "D-1": {"CPL Jefe de equipo": "", "OPL Control de Línea": "", "OEL Ayte. de Línea": "", "OEL Colocador 1": "", "OEL Enrolla/Embalad.": "", "OEL Multipack": "", "OEL Enfundadora": "", "Op. Especialista 1": "", "Op. Especialista 2": "", "Op. Especialista 3": ""}, "D-2": {"CPL Jefe de equipo": "", "OPL Control de Línea": "", "OEL Ayte. de Línea": "", "OEL Colocador 1": "", "OEL Enrolla/Embalad.": "", "OEL Multipack": "", "OEL Enfundadora": "", "Op. Especialista 1": "", "Op. Especialista 2": "", "Op. Especialista 3": ""}, "E": {"CPL Jefe de equipo": "", "OPL Control de Línea": "", "OEL Ayte. de Línea": "", "OEL Colocador 1": "", "OEL Enrolla/Embalad.": "", "OEL Multipack": "", "OEL Enfundadora": "", "Op. Especialista 1": "", "Op. Especialista 2": "", "Op. Especialista 3": ""}, "PARADA": {"CPL Jefe de equipo": "", "OPL Control de Línea": "", "OEL Ayte. de Línea": "", "OEL Colocador 1": "", "OEL Enrolla/Embalad.": "", "OEL Multipack": "", "OEL Enfundadora": "", "Op. Especialista 1": "", "Op. Especialista 2": "", "Op. Especialista 3": ""}}}, "linea_roca": {"names": ["Ninguno", "A-1", "A-2", "B-1", "B-2", "C-1", "C-2", "D-1", "D-2", "E", "PARADA"], "data": {"Ninguno": {"OTVC Fundidor": "", "OTVC Fibrador": "", "CPL Jefe de equipo": "", "OPL Control de Línea": "", "OEL Ayte. de Línea": "", "OEL Colocador 1": "", "OEL Enrolla/Embalad.": "", "OEL Multipack": "", "OEL Enfundadora": "", "Op. Especialista 1": "", "Op. Especialista 2": "", "Op. Especialista 3": ""}, "A-1": {"OTVC Fundidor": "", "OTVC Fibrador": "", "CPL Jefe de equipo": "", "OPL Control de Línea": "", "OEL Ayte. de Línea": "", "OEL Colocador 1": "", "OEL Enrolla/Embalad.": "", "OEL Multipack": "", "OEL Enfundadora": "", "Op. Especialista 1": "", "Op. Especialista 2": "", "Op. Especialista 3": ""}, "A-2": {"OTVC Fundidor": "", "OTVC Fibrador": "", "CPL Jefe de equipo": "", "OPL Control de Línea": "", "OEL Ayte. de Línea": "", "OEL Colocador 1": "", "OEL Enrolla/Embalad.": "", "OEL Multipack": "", "OEL Enfundadora": "", "Op. Especialista 1": "", "Op. Especialista 2": "", "Op. Especialista 3": ""}, "B-1": {"OTVC Fundidor": "", "OTVC Fibrador": "", "CPL Jefe de equipo": "", "OPL Control de Línea": "", "OEL Ayte. de Línea": "", "OEL Colocador 1": "", "OEL Enrolla/Embalad.": "", "OEL Multipack": "", "OEL Enfundadora": "", "Op. Especialista 1": "", "Op. Especialista 2": "", "Op. Especialista 3": ""}, "B-2": {"OTVC Fundidor": "", "OTVC Fibrador": "", "CPL Jefe de equipo": "", "OPL Control de Línea": "", "OEL Ayte. de Línea": "", "OEL Colocador 1": "", "OEL Enrolla/Embalad.": "", "OEL Multipack": "", "OEL Enfundadora": "", "Op. Especialista 1": "", "Op. Especialista 2": "", "Op. Especialista 3": ""}, "C-1": {"OTVC Fundidor": "", "OTVC Fibrador": "", "CPL Jefe de equipo": "", "OPL Control de Línea": "", "OEL Ayte. de Línea": "", "OEL Colocador 1": "", "OEL Enrolla/Embalad.": "", "OEL Multipack": "", "OEL Enfundadora": "", "Op. Especialista 1": "", "Op. Especialista 2": "", "Op. Especialista 3": ""}, "C-2": {"OTVC Fundidor": "", "OTVC Fibrador": "", "CPL Jefe de equipo": "", "OPL Control de Línea": "", "OEL Ayte. de Línea": "", "OEL Colocador 1": "", "OEL Enrolla/Embalad.": "", "OEL Multipack": "", "OEL Enfundadora": "", "Op. Especialista 1": "", "Op. Especialista 2": "", "Op. Especialista 3": ""}, "D-1": {"OTVC Fundidor": "", "OTVC Fibrador": "", "CPL Jefe de equipo": "", "OPL Control de Línea": "", "OEL Ayte. de Línea": "", "OEL Colocador 1": "", "OEL Enrolla/Embalad.": "", "OEL Multipack": "", "OEL Enfundadora": "", "Op. Especialista 1": "", "Op. Especialista 2": "", "Op. Especialista 3": ""}, "D-2": {"OTVC Fundidor": "", "OTVC Fibrador": "", "CPL Jefe de equipo": "", "OPL Control de Línea": "", "OEL Ayte. de Línea": "", "OEL Colocador 1": "", "OEL Enrolla/Embalad.": "", "OEL Multipack": "", "OEL Enfundadora": "", "Op. Especialista 1": "", "Op. Especialista 2": "", "Op. Especialista 3": ""}, "E": {"OTVC Fundidor": "", "OTVC Fibrador": "", "CPL Jefe de equipo": "", "OPL Control de Línea": "", "OEL Ayte. de Línea": "", "OEL Colocador 1": "", "OEL Enrolla/Embalad.": "", "OEL Multipack": "", "OEL Enfundadora": "", "Op. Especialista 1": "", "Op. Especialista 2": "", "Op. Especialista 3": ""}, "PARADA": {"OTVC Fundidor": "", "OTVC Fibrador": "", "CPL Jefe de equipo": "", "OPL Control de Línea": "", "OEL Ayte. de Línea": "", "OEL Colocador 1": "", "OEL Enrolla/Embalad.": "", "OEL Multipack": "", "OEL Enfundadora": "", "Op. Especialista 1": "", "Op. Especialista 2": "", "Op. Especialista 3": ""}}}, "coquillas": {"names": ["Ninguno", "COQ-1", "COQ-2", "COQ-3", "PARADA"], "data": {"Ninguno": {"CPL Jefe de equipo": "", "OPL Control de Línea": "", "OEL Ayte. de Línea": "", "OEL Colocador 1": "", "OEL Enrolla/Embalad.": "", "OEL Multipack": "", "OEL Enfundadora": "", "Op. Especialista 1": "", "Op. Especialista 2": "", "Op. Especialista 3": ""}, "COQ-1": {"CPL Jefe de equipo": "", "OPL Control de Línea": "", "OEL Ayte. de Línea": "", "OEL Colocador 1": "", "OEL Enrolla/Embalad.": "", "OEL Multipack": "", "OEL Enfundadora": "", "Op. Especialista 1": "", "Op. Especialista 2": "", "Op. Especialista 3": ""}, "COQ-2": {"CPL Jefe de equipo": "", "OPL Control de Línea": "", "OEL Ayte. de Línea": "", "OEL Colocador 1": "", "OEL Enrolla/Embalad.": "", "OEL Multipack": "", "OEL Enfundadora": "", "Op. Especialista 1": "", "Op. Especialista 2": "", "Op. Especialista 3": ""}, "COQ-3": {"CPL Jefe de equipo": "", "OPL Control de Línea": "", "OEL Ayte. de Línea": "", "OEL Colocador 1": "", "OEL Enrolla/Embalad.": "", "OEL Multipack": "", "OEL Enfundadora": "", "Op. Especialista 1": "", "Op. Especialista 2": "", "Op. Especialista 3": ""}, "PARADA": {"CPL Jefe de equipo": "", "OPL Control de Línea": "", "OEL Ayte. de Línea": "", "OEL Colocador 1": "", "OEL Enrolla/Embalad.": "", "OEL Multipack": "", "OEL Enfundadora": "", "Op. Especialista 1": "", "Op. Especialista 2": "", "Op. Especialista 3": ""}}}}, "sheetOrder": ["PLANTILLA"], "sheets": {"PLANTILLA": {"turno": "Mañana", "fecha": "", "rtfCode": "016", "rtfName": "", "teams": {"rtf": "", "otvc": "", "linea_b": "", "linea_e": "", "linea_e_sup": "", "coquillas": "", "roca": "", "roca_sup": "", "car_b": "", "car_e": "", "car_coq": "", "car_roca1": "", "car_roca2": "", "fibrador": ""}, "rows": [{"puesto": "OTVC Fundidor", "lb": {"c": "062", "n": "", "a": ""}, "le": {"c": "", "n": "", "a": ""}, "coq": {"c": "", "n": "", "a": ""}, "roca": {"c": "060", "n": "", "a": ""}, "form": {"c": "125", "n": "", "a": ""}}, {"puesto": "OTVC Fibrador", "lb": {"c": "061", "n": "", "a": ""}, "le": {"c": "", "n": "", "a": ""}, "coq": {"c": "", "n": "", "a": ""}, "roca": {"c": "058", "n": "", "a": ""}, "form": {"c": "125", "n": "", "a": ""}}, {"puesto": "CPL Jefe de equipo", "lb": {"c": "072", "n": "", "a": ""}, "le": {"c": "071", "n": "", "a": ""}, "coq": {"c": "070", "n": "", "a": ""}, "roca": {"c": "075", "n": "", "a": ""}, "form": {"c": "125", "n": "", "a": ""}}, {"puesto": "OPL Control de Línea", "lb": {"c": "029", "n": "", "a": ""}, "le": {"c": "019", "n": "", "a": ""}, "coq": {"c": "067", "n": "", "a": ""}, "roca": {"c": "030", "n": "", "a": ""}, "form": {"c": "6", "n": "", "a": ""}}, {"puesto": "OEL Ayte. de Línea", "lb": {"c": "012", "n": "", "a": ""}, "le": {"c": "011", "n": "", "a": ""}, "coq": {"c": "", "n": "", "a": ""}, "roca": {"c": "015", "n": "", "a": ""}, "form": {"c": "5", "n": "", "a": ""}}, {"puesto": "OEL Colocador 1", "lb": {"c": "026", "n": "", "a": ""}, "le": {"c": "", "n": "", "a": ""}, "coq": {"c": "", "n": "", "a": ""}, "roca": {"c": "", "n": "", "a": ""}, "form": {"c": "11", "n": "", "a": ""}}, {"puesto": "OEL Enrolla/Embalad.", "lb": {"c": "047", "n": "", "a": ""}, "le": {"c": "049", "n": "", "a": ""}, "coq": {"c": "", "n": "", "a": ""}, "roca": {"c": "050", "n": "", "a": ""}, "form": {"c": "1", "n": "", "a": ""}}, {"puesto": "OEL Multipack", "lb": {"c": "047", "n": "", "a": ""}, "le": {"c": "049", "n": "", "a": ""}, "coq": {"c": "", "n": "", "a": ""}, "roca": {"c": "050", "n": "", "a": ""}, "form": {"c": "5", "n": "", "a": ""}}, {"puesto": "OEL Enfundadora", "lb": {"c": "047", "n": "", "a": ""}, "le": {"c": "049", "n": "", "a": ""}, "coq": {"c": "048", "n": "", "a": ""}, "roca": {"c": "098", "n": "", "a": ""}, "form": {"c": "5", "n": "", "a": ""}}, {"puesto": "Op. Especialista 1", "lb": {"c": "", "n": "", "a": ""}, "le": {"c": "", "n": "", "a": ""}, "coq": {"c": "068", "n": "", "a": ""}, "roca": {"c": "", "n": "", "a": ""}, "form": {"c": "40", "n": "", "a": ""}}, {"puesto": "Op. Especialista 2", "lb": {"c": "", "n": "", "a": ""}, "le": {"c": "", "n": "", "a": ""}, "coq": {"c": "", "n": "", "a": ""}, "roca": {"c": "090", "n": "", "a": ""}, "form": {"c": "5", "n": "", "a": ""}}, {"puesto": "Op. Especialista 3", "lb": {"c": "", "n": "", "a": ""}, "le": {"c": "", "n": "", "a": ""}, "coq": {"c": "", "n": "", "a": ""}, "roca": {"c": "", "n": "", "a": ""}, "form": {"c": "5", "n": "", "a": ""}}, {"puesto": "Carretilleros", "lb": {"c": "", "n": "", "a": ""}, "le": {"c": "", "n": "", "a": ""}, "coq": {"c": "", "n": "", "a": ""}, "roca": {"c": "", "n": "", "a": ""}, "form": {"c": "1", "n": "", "a": ""}}, {"puesto": "Carretilleros", "lb": {"c": "046", "n": "", "a": ""}, "le": {"c": "013", "n": "", "a": ""}, "coq": {"c": "016", "n": "", "a": ""}, "roca": {"c": "51", "n": "", "a": ""}, "form": {"c": "5", "n": "", "a": ""}}], "highlights": {}, "obs": {"personal": "", "linea_b": "", "linea_e": "", "linea_c": "", "aguas": "", "encolado": "", "roca": ""}, "hlHeader": {"n3": false, "o3": false}, "formGreen": {}}}};
 
@@ -1826,7 +1832,7 @@ function defaultState() {
 
 let state = (() => {
   try {
-    const keys = [STORAGE_KEY, 'parte_prod_offline_v19', 'parte_prod_offline_v18', 'parte_prod_offline_v17', 'parte_prod_offline_v16', 'parte_prod_offline_v15', 'parte_prod_offline_v14'];
+    const keys = [STORAGE_KEY, 'parte_prod_offline_v20', 'parte_prod_offline_v19', 'parte_prod_offline_v18', 'parte_prod_offline_v17', 'parte_prod_offline_v16', 'parte_prod_offline_v15', 'parte_prod_offline_v14'];
     for (const k of keys) {
       const raw = localStorage.getItem(k);
       if (!raw) continue;
@@ -3347,8 +3353,8 @@ function renderSheetView() {
   if (typeof renderMobileCardsView === 'function') renderMobileCardsView();
 
   const lg = document.getElementById('codesLegend');
-  lg.innerHTML = state.codigosList.filter(c => c.desc).map(c =>
-    `<div class="legend-chip"><span class="legend-code">${esc(c.code)}</span><span>${esc(c.desc)}</span></div>`
+  lg.innerHTML = state.codigosList.filter(c => c && String(c.code || '').trim()).map(c =>
+    `<div class="legend-chip"><span class="legend-code">${esc(c.code)}</span>${c.desc ? `<span>${esc(c.desc)}</span>` : ''}</div>`
   ).join('');
 }
 
@@ -4571,32 +4577,65 @@ function deletePuesto(idx) {
   renderMasterAll(); persist(); toast('Puesto eliminado', 'info');
 }
 
+function editCodigo(i, field, val) {
+  const item = state.codigosList[i];
+  if (!item) return;
+  const clean = String(val || '').trim();
+  if (field === 'code') {
+    if (!clean) { toast('El código no puede estar vacío', 'warn'); renderMasterCodigos(); return; }
+    item.code = clean;
+  } else {
+    item.desc = clean;
+  }
+  persist();
+  if (typeof renderSheetView === 'function') renderSheetView();
+  if (typeof toast === 'function') toast('Código actualizado', 'ok');
+}
 function renderMasterCodigos() {
   const tb = document.getElementById('masterCodigosBody');
   tb.innerHTML = '';
   state.codigosList.forEach((c,i) => {
     const tr = document.createElement('tr');
-    tr.innerHTML = `<td><strong style="color:var(--excel-green);">${esc(c.code)}</strong></td>
-      <td><input class="input" style="width:100%;" value="${esc(c.desc||'')}" onchange="state.codigosList[${i}].desc=this.value;persist();"></td>
-      <td style="text-align:right;"><button class="btn btn-sm btn-danger" onclick="deleteCodigo(${i})">Quitar</button></td>`;
+    tr.innerHTML = `<td style="width:105px;"><input class="input" style="width:100%;font-weight:800;color:var(--excel-green);" value="${esc(c.code||'')}" onchange="editCodigo(${i},'code',this.value)"></td>
+      <td><input class="input" style="width:100%;" placeholder="Descripción..." value="${esc(c.desc||'')}" onchange="editCodigo(${i},'desc',this.value)"></td>
+      <td style="text-align:right;white-space:nowrap;"><button class="btn btn-sm btn-danger" onclick="deleteCodigo(${i})">Borrar</button></td>`;
     tb.appendChild(tr);
   });
 }
 function addCodigo() {
   const c = document.getElementById('newCodeVal').value.trim();
   const d = document.getElementById('newCodeDesc').value.trim();
-  if (!c) return;
+  if (!c) { toast('Escribe un código', 'warn'); return; }
+  if (state.codigosList.some(x => String(x.code||'').trim().toUpperCase() === c.toUpperCase())) {
+    toast('Ese código ya existe en la lista', 'warn');
+    return;
+  }
   state.codigosList.push({ code:c, desc:d });
   document.getElementById('newCodeVal').value = '';
   document.getElementById('newCodeDesc').value = '';
-  renderMasterAll(); persist(); toast('Código añadido', 'ok');
+  renderMasterAll();
+  if (typeof renderSheetView === 'function') renderSheetView();
+  persist();
+  toast('Código añadido: ' + c, 'ok');
 }
-function deleteCodigo(i) { state.codigosList.splice(i,1); renderMasterAll(); persist(); }
+function deleteCodigo(i, skipConfirm) {
+  const item = state.codigosList[i];
+  if (!item) return;
+  const doDelete = () => {
+    state.codigosList.splice(i, 1);
+    renderMasterAll();
+    if (typeof renderSheetView === 'function') renderSheetView();
+    persist();
+    toast('Código borrado: ' + item.code, 'info');
+  };
+  if (skipConfirm || typeof openConfirm !== 'function') { doDelete(); return; }
+  openConfirm('Borrar código', `¿Seguro que quieres borrar el código "${item.code}"${item.desc ? ' (' + item.desc + ')' : ''}?`, doDelete);
+}
 
 function exportBackupJSON() {
   const b = new Blob([JSON.stringify(state, null, 2)], { type:'application/json' });
   const u = URL.createObjectURL(b);
-  const a = document.createElement('a'); a.href = u; a.download = `Copia_Parte_Produccion_v20_${todayISO()}.json`;
+  const a = document.createElement('a'); a.href = u; a.download = `Copia_Parte_Produccion_v21_${todayISO()}.json`;
   document.body.appendChild(a); a.click(); setTimeout(() => { a.remove(); URL.revokeObjectURL(u); }, 100);
   toast('Copia JSON descargada', 'ok');
 }
@@ -4932,6 +4971,18 @@ function applyCalendarTeamsForActiveSheet(silent) {
   setLineTeams('linea_b', lbTeams);
   setLineTeams('linea_e', info.lineaE);
   setLineTeams('linea_roca', info.lineaRoca);
+  const matchedRtf = findRtfForCalendarInfo(info);
+  if (matchedRtf) {
+    s.rtfName = matchedRtf;
+    const selRtf = document.getElementById('sel_rtf');
+    if (selRtf) selRtf.value = matchedRtf;
+    const matchEntry = Object.entries(state.teams.rtf || {}).find(([, o]) => o && normMatchName(o.name) === normMatchName(matchedRtf));
+    if (matchEntry) {
+      s.teams.rtf = matchEntry[0];
+      s.rtfCode = matchEntry[1].code || s.rtfCode || '016';
+    }
+    if (typeof renderSheetView === 'function') renderSheetView();
+  }
   // Coquillas intentionally untouched (no calendar)
   updateCalPreviewBadge();
   const notices = [];
@@ -4951,12 +5002,78 @@ function toggleCalAutoApply(on) {
   persist();
   toast(state.calAutoApply ? 'Auto-aplicar calendario activado' : 'Auto-aplicar calendario desactivado', 'info');
 }
+const CAL_RTF_TEAM_KEYS = ['A-1','A-2','B-1','B-2','C-1','C-2','D-1','D-2','E','T-1','T-2','T-3'];
+function normRtfTeamKey(k) {
+  const s = String(k || '').trim().toUpperCase();
+  if (s === 'E-1' || s === 'E1') return 'E';
+  if (/^[ABCD][12]$/.test(s)) return s[0] + '-' + s[1];
+  if (/^T[123]$/.test(s)) return 'T-' + s[1];
+  return s;
+}
+function getCalMapRTF() {
+  if (!state.calMapRTF || typeof state.calMapRTF !== 'object') {
+    state.calMapRTF = {};
+  }
+  Object.entries(state.teams && state.teams.rtf || {}).forEach(([k, o]) => {
+    if (!o || !o.name) return;
+    const nk = normRtfTeamKey(k);
+    if (CAL_RTF_TEAM_KEYS.includes(nk) && !state.calMapRTF[nk]) {
+      state.calMapRTF[nk] = String(o.name).trim();
+    }
+  });
+  return state.calMapRTF;
+}
+function findRtfForCalendarInfo(info) {
+  if (!info) return '';
+  const map = getCalMapRTF();
+  const candidates = [];
+  (info.lineaE || []).forEach(t => candidates.push(normRtfTeamKey(t)));
+  (info.lineaRoca || []).forEach(t => candidates.push(normRtfTeamKey(t)));
+  (info.lineaB || []).forEach(x => {
+    if (x && x.calTeam) candidates.push(normRtfTeamKey(x.calTeam));
+    if (x && x.mapped) candidates.push(normRtfTeamKey(x.mapped));
+  });
+  for (const ck of candidates) {
+    if (ck && map[ck]) return String(map[ck]).trim();
+  }
+  return '';
+}
 function openCalMapModal() {
   const map = getCalMap3T();
   const opts = (state.teams.linea_b && state.teams.linea_b.names || ['B-1','B-2','B-3']).filter(x => x && x !== 'PARADA' && x !== 'Ninguno');
   [['calMapT1','T-1'],['calMapT2','T-2'],['calMapT3','T-3']].forEach(([id, k]) => {
     fillSelectOptions(id, opts, map[k] || '', '—');
   });
+  const rtfMap = getCalMapRTF();
+  const rtfOpts = getRtfOptions(state.sheets && state.sheets[state.activeSheet]);
+  const grid = document.getElementById('calMapRtfGrid');
+  if (grid) {
+    grid.innerHTML = '';
+    CAL_RTF_TEAM_KEYS.forEach(tk => {
+      const lbl = document.createElement('strong');
+      lbl.textContent = tk;
+      lbl.style.fontSize = '12.5px';
+      const sel = document.createElement('select');
+      sel.className = 'select';
+      sel.id = 'calMapRtf_' + tk.replace('-', '_');
+      const curVal = rtfMap[tk] || '';
+      const optNone = document.createElement('option');
+      optNone.value = '';
+      optNone.textContent = '— Sin asignar —';
+      sel.appendChild(optNone);
+      const list = rtfOpts.slice();
+      if (curVal && !list.includes(curVal)) list.unshift(curVal);
+      list.forEach(name => {
+        const op = document.createElement('option');
+        op.value = name;
+        op.textContent = name;
+        if (name === curVal) op.selected = true;
+        sel.appendChild(op);
+      });
+      grid.appendChild(lbl);
+      grid.appendChild(sel);
+    });
+  }
   openModal('modalCalMap');
 }
 function saveCalMapModal() {
@@ -4965,10 +5082,18 @@ function saveCalMapModal() {
     'T-2': document.getElementById('calMapT2').value || 'B-2',
     'T-3': document.getElementById('calMapT3').value || 'B-3'
   };
+  if (!state.calMapRTF || typeof state.calMapRTF !== 'object') state.calMapRTF = {};
+  CAL_RTF_TEAM_KEYS.forEach(tk => {
+    const el = document.getElementById('calMapRtf_' + tk.replace('-', '_'));
+    if (!el) return;
+    const v = String(el.value || '').trim();
+    if (v) state.calMapRTF[tk] = v;
+    else delete state.calMapRTF[tk];
+  });
   closeModal('modalCalMap');
   persist();
   updateCalPreviewBadge();
-  toast('Equivalencia T-1/T-2/T-3 guardada', 'ok');
+  toast('Mapeo de equipos y RTF guardado', 'ok');
 }
 
 function renderAll() {
