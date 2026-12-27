@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Parte de Producción por Turno v21 (Offline)</title>
+<title>Parte de Producción por Turno v22 (Offline)</title>
 <style>
   :root {
     color-scheme: dark;
@@ -498,14 +498,15 @@
     display: inline-flex !important;
     align-items: center;
     justify-content: center;
-    width: 34px;
-    height: 34px;
-    border-radius: 999px;
+    height: 32px;
+    padding: 0 11px;
+    border-radius: 8px;
     border: 1px solid var(--border);
     background: var(--elev);
     color: #E2E8F0;
-    font-size: 15px;
-    font-weight: 800;
+    font-size: 12.5px;
+    font-weight: 700;
+    white-space: nowrap;
     cursor: pointer;
     flex-shrink: 0;
   }
@@ -703,6 +704,71 @@
     line-height: 1.15 !important;
   }
 }
+
+/* v22 collapsible Obs & Codes (always open on PC & print) */
+.section-acc-bar { display: none; }
+.section-acc-bar-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  background: transparent;
+  border: none;
+  color: #E2E8F0;
+  font-size: 13.5px;
+  font-weight: 800;
+  padding: 2px 0;
+  cursor: pointer;
+  text-align: left;
+}
+.section-acc-arrow { color: #FFDD00; font-size: 13px; }
+.master-quick-jump {
+  display: flex;
+  gap: 6px;
+  margin: 0 0 10px;
+  flex-wrap: nowrap;
+}
+.master-quick-jump .btn {
+  flex: 1 1 0;
+  justify-content: center;
+  min-height: 36px;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 5px 4px;
+  white-space: nowrap;
+}
+@media print {
+  #obsPanelBody, #codesPanelBody { display: block !important; }
+  .section-acc-bar { display: none !important; }
+}
+@media (max-width: 820px) {
+  .cal-auto-strip {
+    grid-template-columns: 1fr !important;
+  }
+  .section-acc-bar {
+    display: flex !important;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  #obsEditorPanel .panel-title,
+  #codesLegendPanel .panel-title {
+    display: none !important;
+  }
+  #obsPanelBody, #codesPanelBody {
+    display: none;
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px solid var(--border);
+  }
+  #obsPanelBody.mobile-open, #codesPanelBody.mobile-open {
+    display: block !important;
+  }
+  #obsEditorPanel, #codesLegendPanel {
+    padding: 8px 10px !important;
+  }
+}
 </style>
 <style id="dynamicPrintOrientation">@page { size: A4 landscape; margin: 4mm; }  .person-row { cursor: pointer; transition: background 0.12s ease; }
   .person-row:hover td { background: rgba(146, 208, 80, 0.12) !important; }
@@ -861,8 +927,8 @@
         <text x="40" y="32" font-family="system-ui, -apple-system, 'Segoe UI', Arial, sans-serif" font-size="7.3" font-weight="700" fill="#9AA9C2" letter-spacing="1.15">SAINT-GOBAIN</text>
       </svg>
       <div>
-        <div class="brand-title-wrap"><span class="ver-pill mobile-only-flex" style="font-size:11px;padding:2px 7px;">v21</span></div>
-        <h1>Parte de Producción por Turno <span class="ver-pill">v21</span></h1>
+        <div class="brand-title-wrap"><span class="ver-pill mobile-only-flex" style="font-size:11px;padding:2px 7px;">v22</span></div>
+        <h1>Parte de Producción por Turno <span class="ver-pill">v22</span></h1>
         <div class="save-meta">
           <span class="dot-ok"></span>
           <span id="saveStatus">100% Offline · Guardado inicial</span>
@@ -870,7 +936,7 @@
           <button id="btnChangeFile" class="hidden" style="border:none;background:transparent;color:#38bdf8;font-size:11px;padding:0 2px;text-decoration:underline;" onclick="chooseNewSaveFile()">Cambiar archivo</button>
         </div>
       </div>
-      <button type="button" class="mobile-help-btn" onclick="openManualModal()" title="Ayuda" aria-label="Ayuda">?</button>
+      <button type="button" class="mobile-help-btn" onclick="openManualModal()" title="Ayuda" aria-label="Ayuda">Ayuda</button>
     </div>
     <div class="toolbar" id="topbarToolbar">
       <button class="btn btn-active" id="modeParteBtn" onclick="switchMode('parte');">Parte Diario</button>
@@ -881,7 +947,7 @@
       <button class="btn btn-green" id="btnSaveExcelTop" onclick="exportWorkbookXlsx();">Guardar en Excel</button>
       <button class="btn" id="btnShareExcelTop" onclick="compartirExcel();" title="Enviar Excel a OneDrive, correo o WhatsApp">Compartir Excel</button>
       <button class="btn btn-yellow" id="btnPrintA4Top" onclick="printSheet();">Imprimir A4</button>
-      <button class="btn" id="btnHelpDesktopTop" onclick="openManualModal()" title="Ayuda rápida de uso">? Ayuda</button>
+      <button class="btn" id="btnHelpDesktopTop" onclick="openManualModal()" title="Ayuda rápida de uso">Ayuda</button>
     </div>
     <div class="mobile-row3-actions mobile-only-flex">
       <button type="button" class="btn" onclick="triggerLoadExcel();">Cargar</button>
@@ -937,7 +1003,6 @@
       </div>
       <div class="cal-auto-strip" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px;padding:7px 9px;background:#0f172a;border:1px solid #334155;border-radius:8px;">
         <button type="button" class="btn btn-sm btn-primary" onclick="applyCalendarTeamsForActiveSheet()">📅 Cargar equipos por fecha</button>
-        <button type="button" class="btn btn-sm" onclick="openCalMapModal()">Mapear equipos / RTF</button>
         <label style="display:inline-flex;align-items:center;gap:6px;font-size:12px;color:#cbd5e1;cursor:pointer;">
           <input type="checkbox" id="chkCalAuto" style="width:16px;height:16px;accent-color:#92D050;" onchange="toggleCalAutoApply(this.checked)">
           <span>Auto al cambiar fecha/turno</span>
@@ -989,21 +1054,49 @@
 
     <!-- COMFORTABLE OBSERVATIONS EDITOR PANEL (synced live with printable sheet & Excel) -->
     <div class="panel no-print" id="obsEditorPanel" style="margin-top:10px;">
+      <div class="section-acc-bar">
+        <button type="button" class="section-acc-bar-btn" id="btnToggleObsMobile" onclick="toggleMobileObsPanel()">
+          <span>Observaciones e Incidencias</span>
+          <span class="section-acc-arrow" id="obsAccArrow">▾</span>
+        </button>
+      </div>
       <div class="panel-title">
         <span>Observaciones e Incidencias del turno (sincronizado directo con la hoja y el Excel)</span>
       </div>
-      <div class="obs-editor-grid" id="obsEditorGrid"></div>
+      <div id="obsPanelBody">
+        <div class="obs-editor-grid" id="obsEditorGrid"></div>
+      </div>
     </div>
 
-    <div class="panel no-print" style="margin-top:10px;">
-      <div class="panel-title"><span>Guía rápida de códigos de puesto y movimientos</span></div>
-      <div class="legend-grid" id="codesLegend"></div>
+    <div class="panel no-print" id="codesLegendPanel" style="margin-top:10px;">
+      <div class="section-acc-bar">
+        <button type="button" class="section-acc-bar-btn" id="btnToggleCodesMobile" onclick="toggleMobileCodesPanel()">
+          <span id="codesAccLabel">Códigos (0)</span>
+          <span class="section-acc-arrow" id="codesAccArrow">▾</span>
+        </button>
+      </div>
+      <div class="panel-title">
+        <span>Guía rápida de códigos de puesto y movimientos</span>
+        <button type="button" class="btn btn-sm btn-primary" onclick="goToCodesEditor()">Editar códigos</button>
+      </div>
+      <div id="codesPanelBody">
+        <div style="display:flex;justify-content:flex-end;margin-bottom:8px;">
+          <button type="button" class="btn btn-sm btn-primary" id="btnEditCodesInline" onclick="goToCodesEditor()">Editar / Añadir códigos</button>
+        </div>
+        <div class="legend-grid" id="codesLegend"></div>
+      </div>
     </div>
   </section>
 
   <!-- VIEW: EQUIPOS Y PERSONAL -->
   <section id="view-master" class="hidden">
     <div class="panel">
+      <div class="master-quick-jump" id="masterQuickJumpBar">
+        <button type="button" class="btn btn-sm" onclick="switchMasterSub('people')">RTF / Plantilla</button>
+        <button type="button" class="btn btn-sm" onclick="switchMasterSub('teams')">Equipos</button>
+        <button type="button" class="btn btn-sm" onclick="switchMasterSub('puestos')">Puestos</button>
+        <button type="button" class="btn btn-sm btn-yellow" onclick="switchMasterSub('codigos')">Códigos</button>
+      </div>
       <div class="panel-title">
         <span>Base maestra de Equipos y Personal</span>
         <div class="toolbar">
@@ -1433,7 +1526,7 @@
 <div id="toastContainer"></div>
 
 <script>
-const STORAGE_KEY = 'parte_prod_offline_v21';
+const STORAGE_KEY = 'parte_prod_offline_v22';
 const VIEW_MODE_KEY = 'parte_prod_offline_v13_viewmode';
 const INITIAL_DATA = {"plantillaList": [], "rtfList": [], "carretillerosList": [], "turnosList": ["Mañana", "Tarde", "Noche"], "codigosList": [{"code": "062", "desc": ""}, {"code": "061", "desc": ""}, {"code": "060", "desc": "Fundidor Roca"}, {"code": "058", "desc": "Fibrador Roca"}, {"code": "072", "desc": ""}, {"code": "071", "desc": ""}, {"code": "070", "desc": ""}, {"code": "075", "desc": "CPL Roca"}, {"code": "074", "desc": ""}, {"code": "029", "desc": ""}, {"code": "019", "desc": ""}, {"code": "067", "desc": ""}, {"code": "030", "desc": "Control Roca"}, {"code": "012", "desc": ""}, {"code": "011", "desc": ""}, {"code": "015", "desc": "Ayudante Roca"}, {"code": "026", "desc": ""}, {"code": "047", "desc": ""}, {"code": "049", "desc": ""}, {"code": "048", "desc": ""}, {"code": "050", "desc": "Op. Esp. Roca"}, {"code": "098", "desc": "Supl. M.O. Roca 1 Op."}, {"code": "099", "desc": "Supl. M.O. Roca +1 Op."}, {"code": "068", "desc": ""}, {"code": "090", "desc": ""}, {"code": "084", "desc": ""}, {"code": "045", "desc": ""}, {"code": "014", "desc": ""}, {"code": "046", "desc": "Carretillero B"}, {"code": "013", "desc": "Carretillero E"}, {"code": "016", "desc": "Carretillero Relevo / Bocadillo"}, {"code": "51", "desc": "Carretillero Roca"}, {"code": "020", "desc": ""}, {"code": "027", "desc": ""}, {"code": "125", "desc": "Formación Roca"}, {"code": "120", "desc": "Formación TEL"}, {"code": "40", "desc": "Exceso / Ausencia"}, {"code": "11/12", "desc": "Licencia Sindical"}, {"code": "1", "desc": ""}, {"code": "5", "desc": "Vacaciones"}, {"code": "6", "desc": ""}, {"code": "11", "desc": ""}, {"code": "19", "desc": ""}, {"code": "20", "desc": "Hora Extra Normal"}, {"code": "21", "desc": ""}], "rowPuestos": ["OTVC Fundidor", "OTVC Fibrador", "CPL Jefe de equipo", "OPL Control de Línea", "OEL Ayte. de Línea", "OEL Colocador 1", "OEL Enrolla/Embalad.", "OEL Multipack", "OEL Enfundadora", "Op. Especialista 1", "Op. Especialista 2", "Op. Especialista 3", "Carretilleros", "Carretilleros"], "teams": {"rtf": {"A1": {"code": "016", "name": ""}, "B1": {"code": "016", "name": ""}, "C1": {"code": "016", "name": ""}, "D1": {"code": "016", "name": ""}, "E": {"code": "016", "name": ""}, "JN": {"code": "016", "name": ""}, "LUIS": {"code": "016", "name": ""}}, "otvc": {"A1": {"fundidor": "", "fibrador": ""}, "A2": {"fundidor": "", "fibrador": ""}, "A1+A2": {"fundidor": "", "fibrador": ""}, "B1": {"fundidor": "", "fibrador": ""}, "B2": {"fundidor": "", "fibrador": ""}, "B1+B2": {"fundidor": "", "fibrador": ""}, "C1": {"fundidor": "", "fibrador": ""}, "C2": {"fundidor": "", "fibrador": ""}, "C1+C2": {"fundidor": "", "fibrador": ""}, "D1": {"fundidor": "", "fibrador": ""}, "D2": {"fundidor": "", "fibrador": ""}, "D1+D2": {"fundidor": "", "fibrador": ""}, "E": {"fundidor": "", "fibrador": ""}, "PARADA": {"fundidor": "", "fibrador": ""}}, "linea_b": {"names": ["B-1", "B-2", "B-3", "JN", "PARADA"], "data": {"B-1": {"CPL Jefe de equipo": "", "OPL Control de Línea": "", "OEL Ayte. de Línea": "", "OEL Colocador 1": "", "OEL Enrolla/Embalad.": "", "OEL Multipack": "", "OEL Enfundadora": "", "Op. Especialista 1": "", "Op. Especialista 2": "", "Op. Especialista 3": ""}, "B-2": {"CPL Jefe de equipo": "", "OPL Control de Línea": "", "OEL Ayte. de Línea": "", "OEL Colocador 1": "", "OEL Enrolla/Embalad.": "", "OEL Multipack": "", "OEL Enfundadora": "", "Op. Especialista 1": "", "Op. Especialista 2": "", "Op. Especialista 3": ""}, "B-3": {"CPL Jefe de equipo": "", "OPL Control de Línea": "", "OEL Ayte. de Línea": "", "OEL Colocador 1": "", "OEL Enrolla/Embalad.": "", "OEL Multipack": "", "OEL Enfundadora": "", "Op. Especialista 1": "", "Op. Especialista 2": "", "Op. Especialista 3": ""}, "JN": {"CPL Jefe de equipo": "", "OPL Control de Línea": "", "OEL Ayte. de Línea": "", "OEL Colocador 1": "", "OEL Enrolla/Embalad.": "", "OEL Multipack": "", "OEL Enfundadora": "", "Op. Especialista 1": "", "Op. Especialista 2": "", "Op. Especialista 3": ""}, "PARADA": {"CPL Jefe de equipo": "", "OPL Control de Línea": "", "OEL Ayte. de Línea": "", "OEL Colocador 1": "", "OEL Enrolla/Embalad.": "", "OEL Multipack": "", "OEL Enfundadora": "", "Op. Especialista 1": "", "Op. Especialista 2": "", "Op. Especialista 3": ""}}}, "linea_e": {"names": ["Ninguno", "A-1", "A-2", "B-1", "B-2", "C-1", "C-2", "D-1", "D-2", "E", "PARADA"], "data": {"Ninguno": {"CPL Jefe de equipo": "", "OPL Control de Línea": "", "OEL Ayte. de Línea": "", "OEL Colocador 1": "", "OEL Enrolla/Embalad.": "", "OEL Multipack": "", "OEL Enfundadora": "", "Op. Especialista 1": "", "Op. Especialista 2": "", "Op. Especialista 3": ""}, "A-1": {"CPL Jefe de equipo": "", "OPL Control de Línea": "", "OEL Ayte. de Línea": "", "OEL Colocador 1": "", "OEL Enrolla/Embalad.": "", "OEL Multipack": "", "OEL Enfundadora": "", "Op. Especialista 1": "", "Op. Especialista 2": "", "Op. Especialista 3": ""}, "A-2": {"CPL Jefe de equipo": "", "OPL Control de Línea": "", "OEL Ayte. de Línea": "", "OEL Colocador 1": "", "OEL Enrolla/Embalad.": "", "OEL Multipack": "", "OEL Enfundadora": "", "Op. Especialista 1": "", "Op. Especialista 2": "", "Op. Especialista 3": ""}, "B-1": {"CPL Jefe de equipo": "", "OPL Control de Línea": "", "OEL Ayte. de Línea": "", "OEL Colocador 1": "", "OEL Enrolla/Embalad.": "", "OEL Multipack": "", "OEL Enfundadora": "", "Op. Especialista 1": "", "Op. Especialista 2": "", "Op. Especialista 3": ""}, "B-2": {"CPL Jefe de equipo": "", "OPL Control de Línea": "", "OEL Ayte. de Línea": "", "OEL Colocador 1": "", "OEL Enrolla/Embalad.": "", "OEL Multipack": "", "OEL Enfundadora": "", "Op. Especialista 1": "", "Op. Especialista 2": "", "Op. Especialista 3": ""}, "C-1": {"CPL Jefe de equipo": "", "OPL Control de Línea": "", "OEL Ayte. de Línea": "", "OEL Colocador 1": "", "OEL Enrolla/Embalad.": "", "OEL Multipack": "", "OEL Enfundadora": "", "Op. Especialista 1": "", "Op. Especialista 2": "", "Op. Especialista 3": ""}, "C-2": {"CPL Jefe de equipo": "", "OPL Control de Línea": "", "OEL Ayte. de Línea": "", "OEL Colocador 1": "", "OEL Enrolla/Embalad.": "", "OEL Multipack": "", "OEL Enfundadora": "", "Op. Especialista 1": "", "Op. Especialista 2": "", "Op. Especialista 3": ""}, "D-1": {"CPL Jefe de equipo": "", "OPL Control de Línea": "", "OEL Ayte. de Línea": "", "OEL Colocador 1": "", "OEL Enrolla/Embalad.": "", "OEL Multipack": "", "OEL Enfundadora": "", "Op. Especialista 1": "", "Op. Especialista 2": "", "Op. Especialista 3": ""}, "D-2": {"CPL Jefe de equipo": "", "OPL Control de Línea": "", "OEL Ayte. de Línea": "", "OEL Colocador 1": "", "OEL Enrolla/Embalad.": "", "OEL Multipack": "", "OEL Enfundadora": "", "Op. Especialista 1": "", "Op. Especialista 2": "", "Op. Especialista 3": ""}, "E": {"CPL Jefe de equipo": "", "OPL Control de Línea": "", "OEL Ayte. de Línea": "", "OEL Colocador 1": "", "OEL Enrolla/Embalad.": "", "OEL Multipack": "", "OEL Enfundadora": "", "Op. Especialista 1": "", "Op. Especialista 2": "", "Op. Especialista 3": ""}, "PARADA": {"CPL Jefe de equipo": "", "OPL Control de Línea": "", "OEL Ayte. de Línea": "", "OEL Colocador 1": "", "OEL Enrolla/Embalad.": "", "OEL Multipack": "", "OEL Enfundadora": "", "Op. Especialista 1": "", "Op. Especialista 2": "", "Op. Especialista 3": ""}}}, "linea_roca": {"names": ["Ninguno", "A-1", "A-2", "B-1", "B-2", "C-1", "C-2", "D-1", "D-2", "E", "PARADA"], "data": {"Ninguno": {"OTVC Fundidor": "", "OTVC Fibrador": "", "CPL Jefe de equipo": "", "OPL Control de Línea": "", "OEL Ayte. de Línea": "", "OEL Colocador 1": "", "OEL Enrolla/Embalad.": "", "OEL Multipack": "", "OEL Enfundadora": "", "Op. Especialista 1": "", "Op. Especialista 2": "", "Op. Especialista 3": ""}, "A-1": {"OTVC Fundidor": "", "OTVC Fibrador": "", "CPL Jefe de equipo": "", "OPL Control de Línea": "", "OEL Ayte. de Línea": "", "OEL Colocador 1": "", "OEL Enrolla/Embalad.": "", "OEL Multipack": "", "OEL Enfundadora": "", "Op. Especialista 1": "", "Op. Especialista 2": "", "Op. Especialista 3": ""}, "A-2": {"OTVC Fundidor": "", "OTVC Fibrador": "", "CPL Jefe de equipo": "", "OPL Control de Línea": "", "OEL Ayte. de Línea": "", "OEL Colocador 1": "", "OEL Enrolla/Embalad.": "", "OEL Multipack": "", "OEL Enfundadora": "", "Op. Especialista 1": "", "Op. Especialista 2": "", "Op. Especialista 3": ""}, "B-1": {"OTVC Fundidor": "", "OTVC Fibrador": "", "CPL Jefe de equipo": "", "OPL Control de Línea": "", "OEL Ayte. de Línea": "", "OEL Colocador 1": "", "OEL Enrolla/Embalad.": "", "OEL Multipack": "", "OEL Enfundadora": "", "Op. Especialista 1": "", "Op. Especialista 2": "", "Op. Especialista 3": ""}, "B-2": {"OTVC Fundidor": "", "OTVC Fibrador": "", "CPL Jefe de equipo": "", "OPL Control de Línea": "", "OEL Ayte. de Línea": "", "OEL Colocador 1": "", "OEL Enrolla/Embalad.": "", "OEL Multipack": "", "OEL Enfundadora": "", "Op. Especialista 1": "", "Op. Especialista 2": "", "Op. Especialista 3": ""}, "C-1": {"OTVC Fundidor": "", "OTVC Fibrador": "", "CPL Jefe de equipo": "", "OPL Control de Línea": "", "OEL Ayte. de Línea": "", "OEL Colocador 1": "", "OEL Enrolla/Embalad.": "", "OEL Multipack": "", "OEL Enfundadora": "", "Op. Especialista 1": "", "Op. Especialista 2": "", "Op. Especialista 3": ""}, "C-2": {"OTVC Fundidor": "", "OTVC Fibrador": "", "CPL Jefe de equipo": "", "OPL Control de Línea": "", "OEL Ayte. de Línea": "", "OEL Colocador 1": "", "OEL Enrolla/Embalad.": "", "OEL Multipack": "", "OEL Enfundadora": "", "Op. Especialista 1": "", "Op. Especialista 2": "", "Op. Especialista 3": ""}, "D-1": {"OTVC Fundidor": "", "OTVC Fibrador": "", "CPL Jefe de equipo": "", "OPL Control de Línea": "", "OEL Ayte. de Línea": "", "OEL Colocador 1": "", "OEL Enrolla/Embalad.": "", "OEL Multipack": "", "OEL Enfundadora": "", "Op. Especialista 1": "", "Op. Especialista 2": "", "Op. Especialista 3": ""}, "D-2": {"OTVC Fundidor": "", "OTVC Fibrador": "", "CPL Jefe de equipo": "", "OPL Control de Línea": "", "OEL Ayte. de Línea": "", "OEL Colocador 1": "", "OEL Enrolla/Embalad.": "", "OEL Multipack": "", "OEL Enfundadora": "", "Op. Especialista 1": "", "Op. Especialista 2": "", "Op. Especialista 3": ""}, "E": {"OTVC Fundidor": "", "OTVC Fibrador": "", "CPL Jefe de equipo": "", "OPL Control de Línea": "", "OEL Ayte. de Línea": "", "OEL Colocador 1": "", "OEL Enrolla/Embalad.": "", "OEL Multipack": "", "OEL Enfundadora": "", "Op. Especialista 1": "", "Op. Especialista 2": "", "Op. Especialista 3": ""}, "PARADA": {"OTVC Fundidor": "", "OTVC Fibrador": "", "CPL Jefe de equipo": "", "OPL Control de Línea": "", "OEL Ayte. de Línea": "", "OEL Colocador 1": "", "OEL Enrolla/Embalad.": "", "OEL Multipack": "", "OEL Enfundadora": "", "Op. Especialista 1": "", "Op. Especialista 2": "", "Op. Especialista 3": ""}}}, "coquillas": {"names": ["Ninguno", "COQ-1", "COQ-2", "COQ-3", "PARADA"], "data": {"Ninguno": {"CPL Jefe de equipo": "", "OPL Control de Línea": "", "OEL Ayte. de Línea": "", "OEL Colocador 1": "", "OEL Enrolla/Embalad.": "", "OEL Multipack": "", "OEL Enfundadora": "", "Op. Especialista 1": "", "Op. Especialista 2": "", "Op. Especialista 3": ""}, "COQ-1": {"CPL Jefe de equipo": "", "OPL Control de Línea": "", "OEL Ayte. de Línea": "", "OEL Colocador 1": "", "OEL Enrolla/Embalad.": "", "OEL Multipack": "", "OEL Enfundadora": "", "Op. Especialista 1": "", "Op. Especialista 2": "", "Op. Especialista 3": ""}, "COQ-2": {"CPL Jefe de equipo": "", "OPL Control de Línea": "", "OEL Ayte. de Línea": "", "OEL Colocador 1": "", "OEL Enrolla/Embalad.": "", "OEL Multipack": "", "OEL Enfundadora": "", "Op. Especialista 1": "", "Op. Especialista 2": "", "Op. Especialista 3": ""}, "COQ-3": {"CPL Jefe de equipo": "", "OPL Control de Línea": "", "OEL Ayte. de Línea": "", "OEL Colocador 1": "", "OEL Enrolla/Embalad.": "", "OEL Multipack": "", "OEL Enfundadora": "", "Op. Especialista 1": "", "Op. Especialista 2": "", "Op. Especialista 3": ""}, "PARADA": {"CPL Jefe de equipo": "", "OPL Control de Línea": "", "OEL Ayte. de Línea": "", "OEL Colocador 1": "", "OEL Enrolla/Embalad.": "", "OEL Multipack": "", "OEL Enfundadora": "", "Op. Especialista 1": "", "Op. Especialista 2": "", "Op. Especialista 3": ""}}}}, "sheetOrder": ["PLANTILLA"], "sheets": {"PLANTILLA": {"turno": "Mañana", "fecha": "", "rtfCode": "016", "rtfName": "", "teams": {"rtf": "", "otvc": "", "linea_b": "", "linea_e": "", "linea_e_sup": "", "coquillas": "", "roca": "", "roca_sup": "", "car_b": "", "car_e": "", "car_coq": "", "car_roca1": "", "car_roca2": "", "fibrador": ""}, "rows": [{"puesto": "OTVC Fundidor", "lb": {"c": "062", "n": "", "a": ""}, "le": {"c": "", "n": "", "a": ""}, "coq": {"c": "", "n": "", "a": ""}, "roca": {"c": "060", "n": "", "a": ""}, "form": {"c": "125", "n": "", "a": ""}}, {"puesto": "OTVC Fibrador", "lb": {"c": "061", "n": "", "a": ""}, "le": {"c": "", "n": "", "a": ""}, "coq": {"c": "", "n": "", "a": ""}, "roca": {"c": "058", "n": "", "a": ""}, "form": {"c": "125", "n": "", "a": ""}}, {"puesto": "CPL Jefe de equipo", "lb": {"c": "072", "n": "", "a": ""}, "le": {"c": "071", "n": "", "a": ""}, "coq": {"c": "070", "n": "", "a": ""}, "roca": {"c": "075", "n": "", "a": ""}, "form": {"c": "125", "n": "", "a": ""}}, {"puesto": "OPL Control de Línea", "lb": {"c": "029", "n": "", "a": ""}, "le": {"c": "019", "n": "", "a": ""}, "coq": {"c": "067", "n": "", "a": ""}, "roca": {"c": "030", "n": "", "a": ""}, "form": {"c": "6", "n": "", "a": ""}}, {"puesto": "OEL Ayte. de Línea", "lb": {"c": "012", "n": "", "a": ""}, "le": {"c": "011", "n": "", "a": ""}, "coq": {"c": "", "n": "", "a": ""}, "roca": {"c": "015", "n": "", "a": ""}, "form": {"c": "5", "n": "", "a": ""}}, {"puesto": "OEL Colocador 1", "lb": {"c": "026", "n": "", "a": ""}, "le": {"c": "", "n": "", "a": ""}, "coq": {"c": "", "n": "", "a": ""}, "roca": {"c": "", "n": "", "a": ""}, "form": {"c": "11", "n": "", "a": ""}}, {"puesto": "OEL Enrolla/Embalad.", "lb": {"c": "047", "n": "", "a": ""}, "le": {"c": "049", "n": "", "a": ""}, "coq": {"c": "", "n": "", "a": ""}, "roca": {"c": "050", "n": "", "a": ""}, "form": {"c": "1", "n": "", "a": ""}}, {"puesto": "OEL Multipack", "lb": {"c": "047", "n": "", "a": ""}, "le": {"c": "049", "n": "", "a": ""}, "coq": {"c": "", "n": "", "a": ""}, "roca": {"c": "050", "n": "", "a": ""}, "form": {"c": "5", "n": "", "a": ""}}, {"puesto": "OEL Enfundadora", "lb": {"c": "047", "n": "", "a": ""}, "le": {"c": "049", "n": "", "a": ""}, "coq": {"c": "048", "n": "", "a": ""}, "roca": {"c": "098", "n": "", "a": ""}, "form": {"c": "5", "n": "", "a": ""}}, {"puesto": "Op. Especialista 1", "lb": {"c": "", "n": "", "a": ""}, "le": {"c": "", "n": "", "a": ""}, "coq": {"c": "068", "n": "", "a": ""}, "roca": {"c": "", "n": "", "a": ""}, "form": {"c": "40", "n": "", "a": ""}}, {"puesto": "Op. Especialista 2", "lb": {"c": "", "n": "", "a": ""}, "le": {"c": "", "n": "", "a": ""}, "coq": {"c": "", "n": "", "a": ""}, "roca": {"c": "090", "n": "", "a": ""}, "form": {"c": "5", "n": "", "a": ""}}, {"puesto": "Op. Especialista 3", "lb": {"c": "", "n": "", "a": ""}, "le": {"c": "", "n": "", "a": ""}, "coq": {"c": "", "n": "", "a": ""}, "roca": {"c": "", "n": "", "a": ""}, "form": {"c": "5", "n": "", "a": ""}}, {"puesto": "Carretilleros", "lb": {"c": "", "n": "", "a": ""}, "le": {"c": "", "n": "", "a": ""}, "coq": {"c": "", "n": "", "a": ""}, "roca": {"c": "", "n": "", "a": ""}, "form": {"c": "1", "n": "", "a": ""}}, {"puesto": "Carretilleros", "lb": {"c": "046", "n": "", "a": ""}, "le": {"c": "013", "n": "", "a": ""}, "coq": {"c": "016", "n": "", "a": ""}, "roca": {"c": "51", "n": "", "a": ""}, "form": {"c": "5", "n": "", "a": ""}}], "highlights": {}, "obs": {"personal": "", "linea_b": "", "linea_e": "", "linea_c": "", "aguas": "", "encolado": "", "roca": ""}, "hlHeader": {"n3": false, "o3": false}, "formGreen": {}}}};
 
@@ -1710,6 +1803,38 @@ function migrateLegacyToMonthly(p) {
   return p;
 }
 
+
+function toggleMobileObsPanel(forceOpen) {
+  const body = document.getElementById('obsPanelBody');
+  const arrow = document.getElementById('obsAccArrow');
+  if (!body) return;
+  const open = (typeof forceOpen === 'boolean') ? forceOpen : !body.classList.contains('mobile-open');
+  body.classList.toggle('mobile-open', open);
+  if (arrow) arrow.textContent = open ? '▴' : '▾';
+}
+function toggleMobileCodesPanel(forceOpen) {
+  const body = document.getElementById('codesPanelBody');
+  const arrow = document.getElementById('codesAccArrow');
+  if (!body) return;
+  const open = (typeof forceOpen === 'boolean') ? forceOpen : !body.classList.contains('mobile-open');
+  body.classList.toggle('mobile-open', open);
+  if (arrow) arrow.textContent = open ? '▴' : '▾';
+}
+function updateCodesAccLabel() {
+  const lbl = document.getElementById('codesAccLabel');
+  if (lbl && state && Array.isArray(state.codigosList)) {
+    lbl.textContent = `Códigos (${state.codigosList.length})`;
+  }
+}
+function goToCodesEditor() {
+  switchMode('master');
+  if (typeof switchMasterSub === 'function') switchMasterSub('codigos');
+  const target = document.getElementById('masterCodigosBody') || document.getElementById('subTabCodigos');
+  if (target && target.scrollIntoView) {
+    setTimeout(() => target.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60);
+  }
+}
+
 function toggleMobileTeamsPanel(forceOpen) {
   const body = document.getElementById('teamsPanelBody');
   const btn = document.getElementById('btnToggleTeamsMobile');
@@ -1832,7 +1957,7 @@ function defaultState() {
 
 let state = (() => {
   try {
-    const keys = [STORAGE_KEY, 'parte_prod_offline_v20', 'parte_prod_offline_v19', 'parte_prod_offline_v18', 'parte_prod_offline_v17', 'parte_prod_offline_v16', 'parte_prod_offline_v15', 'parte_prod_offline_v14'];
+    const keys = [STORAGE_KEY, 'parte_prod_offline_v21', 'parte_prod_offline_v20', 'parte_prod_offline_v19', 'parte_prod_offline_v18', 'parte_prod_offline_v17', 'parte_prod_offline_v16', 'parte_prod_offline_v15', 'parte_prod_offline_v14'];
     for (const k of keys) {
       const raw = localStorage.getItem(k);
       if (!raw) continue;
@@ -3356,6 +3481,7 @@ function renderSheetView() {
   lg.innerHTML = state.codigosList.filter(c => c && String(c.code || '').trim()).map(c =>
     `<div class="legend-chip"><span class="legend-code">${esc(c.code)}</span>${c.desc ? `<span>${esc(c.desc)}</span>` : ''}</div>`
   ).join('');
+  if (typeof updateCodesAccLabel === 'function') updateCodesAccLabel();
 }
 
 function updateMeta(k, v) {
@@ -4635,7 +4761,7 @@ function deleteCodigo(i, skipConfirm) {
 function exportBackupJSON() {
   const b = new Blob([JSON.stringify(state, null, 2)], { type:'application/json' });
   const u = URL.createObjectURL(b);
-  const a = document.createElement('a'); a.href = u; a.download = `Copia_Parte_Produccion_v21_${todayISO()}.json`;
+  const a = document.createElement('a'); a.href = u; a.download = `Copia_Parte_Produccion_v22_${todayISO()}.json`;
   document.body.appendChild(a); a.click(); setTimeout(() => { a.remove(); URL.revokeObjectURL(u); }, 100);
   toast('Copia JSON descargada', 'ok');
 }
@@ -4808,6 +4934,7 @@ function jumpToParteSection(key, btnEl) {
     });
   }
   if (key === 'obs') {
+    if (typeof toggleMobileObsPanel === 'function') toggleMobileObsPanel(true);
     const obsPanel = document.getElementById('obsEditorPanel');
     if (obsPanel && obsPanel.scrollIntoView) obsPanel.scrollIntoView({ behavior: 'smooth', block: 'start' });
     return;
