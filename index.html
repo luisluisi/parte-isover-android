@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Parte de Producción por Turno v22 (Offline)</title>
+<title>Parte de Producción por Turno v23 (Offline)</title>
 <style>
   :root {
     color-scheme: dark;
@@ -769,6 +769,43 @@
     padding: 8px 10px !important;
   }
 }
+
+/* ===== V23: Polivalencias, Swap 2-toques, Avisos de cobertura, Inline Equipo/Puesto ===== */
+.swap-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 8px; }
+.swap-btn { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 6px 12px; border-radius: 9px; border: 1px solid #334155; background: #0f172a; color: #e2e8f0; font-size: 12.5px; font-weight: 700; cursor: pointer; }
+.swap-btn:hover { background: #1e293b; border-color: #475569; }
+.swap-btn.active { background: #0e7490; border-color: #22d3ee; color: #fff; box-shadow: 0 0 0 2px rgba(34,211,238,0.28); }
+.swap-banner { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 6px 10px; border-radius: 8px; background: rgba(14, 116, 144, 0.22); border: 1px solid #22d3ee; color: #cffafe; font-size: 12px; font-weight: 600; }
+.swap-banner strong { color: #fef08a; }
+td.swap-src-cell { outline: 2px solid #facc15 !important; outline-offset: -2px; background: #fef9c3 !important; }
+.excel-sheet.swap-mode-on td.swap-target-cell { cursor: pointer; }
+.excel-sheet.swap-mode-on td.swap-target-cell:hover { outline: 2px dashed #0284c7; outline-offset: -2px; }
+.cell-cov-poliv { display: inline-flex; align-items: center; padding: 0 4px; margin-left: 3px; border-radius: 4px; background: #0284c7; color: #fff; font-size: 8.5px; font-weight: 800; line-height: 1.3; vertical-align: middle; flex-shrink: 0; }
+.cell-cov-warn { display: inline-flex; align-items: center; justify-content: center; width: 14px; height: 14px; margin-left: 3px; border-radius: 999px; background: #f59e0b; color: #0b1220; font-size: 9px; font-weight: 900; line-height: 1; flex-shrink: 0; }
+td.cov-warn-td { box-shadow: inset 3px 0 0 #f59e0b; background-color: #fffbeb !important; }
+td.excel-yellow.cov-warn-td { background-color: #fef08a !important; }
+.picker-group-hdr { padding: 5px 8px; margin: 6px 0 2px; border-radius: 6px; background: #1e293b; color: #cbd5e1; font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; }
+.picker-group-hdr.grp-poliv { background: rgba(14, 165, 233, 0.16); color: #7dd3fc; border-left: 3px solid #38bdf8; }
+.picker-group-hdr.grp-titular { background: rgba(16, 185, 129, 0.16); color: #6ee7b7; border-left: 3px solid #10b981; }
+.picker-badge-poliv { display: inline-flex; align-items: center; padding: 2px 7px; border-radius: 999px; background: rgba(14, 165, 233, 0.22); border: 1px solid #38bdf8; color: #bae6fd; font-size: 10px; font-weight: 800; white-space: nowrap; }
+.poliv-chips-grid { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+.poliv-chip { min-height: 36px; padding: 6px 12px; border-radius: 999px; border: 1px solid #334155; background: #0f172a; color: #cbd5e1; font-size: 12px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; }
+.poliv-chip.on { background: #0369a1; border-color: #38bdf8; color: #fff; }
+.inline-master-sel { width: 100%; min-width: 82px; padding: 4px 6px; border-radius: 6px; border: 1px solid #334155; background: #0f172a; color: #f1f5f9; font-size: 12px; font-weight: 600; cursor: pointer; }
+.inline-master-sel:focus { outline: 2px solid #38bdf8; border-color: #38bdf8; }
+.poliv-row-btn { display: inline-flex; align-items: center; gap: 4px; min-height: 32px; padding: 4px 8px; border-radius: 7px; border: 1px solid #334155; background: #0f172a; color: #cbd5e1; font-size: 11px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+.poliv-row-btn.has-poliv { border-color: #38bdf8; background: rgba(14, 165, 233, 0.16); color: #bae6fd; }
+@media print {
+  .swap-toolbar, .cell-cov-poliv, .cell-cov-warn { display: none !important; }
+  td.cov-warn-td { box-shadow: none !important; background-color: transparent !important; }
+  td.swap-src-cell { outline: none !important; background-color: transparent !important; }
+}
+@media (max-width: 820px) {
+  .swap-toolbar { margin-bottom: 6px; gap: 6px; }
+  .swap-btn { min-height: 34px; padding: 5px 10px; font-size: 12px; }
+  .swap-banner { width: 100%; justify-content: space-between; font-size: 11.5px; }
+}
+
 </style>
 <style id="dynamicPrintOrientation">@page { size: A4 landscape; margin: 4mm; }  .person-row { cursor: pointer; transition: background 0.12s ease; }
   .person-row:hover td { background: rgba(146, 208, 80, 0.12) !important; }
@@ -927,8 +964,8 @@
         <text x="40" y="32" font-family="system-ui, -apple-system, 'Segoe UI', Arial, sans-serif" font-size="7.3" font-weight="700" fill="#9AA9C2" letter-spacing="1.15">SAINT-GOBAIN</text>
       </svg>
       <div>
-        <div class="brand-title-wrap"><span class="ver-pill mobile-only-flex" style="font-size:11px;padding:2px 7px;">v22</span></div>
-        <h1>Parte de Producción por Turno <span class="ver-pill">v22</span></h1>
+        <div class="brand-title-wrap"><span class="ver-pill mobile-only-flex" style="font-size:11px;padding:2px 7px;">v23</span></div>
+        <h1>Parte de Producción por Turno <span class="ver-pill">v23</span></h1>
         <div class="save-meta">
           <span class="dot-ok"></span>
           <span id="saveStatus">100% Offline · Guardado inicial</span>
@@ -1028,6 +1065,13 @@
       <button type="button" class="jump-pill" data-jump="form" onclick="jumpToParteSection('form', this)">Form.</button>
       <button type="button" class="jump-pill" data-jump="obs" onclick="jumpToParteSection('obs', this)">Obs.</button>
     </div>
+    <div class="swap-toolbar no-print" id="swapToolbar">
+      <button type="button" class="swap-btn" id="btnToggleSwap" onclick="toggleSwapMode()">⇄ Mover / Intercambiar</button>
+      <div class="swap-banner hidden" id="swapStatusBanner">
+        <span id="swapStatusText">Paso 1: toca el operario que quieres mover o intercambiar</span>
+        <button type="button" class="btn btn-sm" onclick="cancelSwapMode()">Cancelar</button>
+      </div>
+    </div>
     <div class="sheet-wrap" id="partePrintable">
       <table class="excel-sheet" id="excelSheetTable">
         <colgroup>
@@ -1122,7 +1166,12 @@
           <button class="btn btn-sm btn-green" onclick="openPersonModal(null)">+ Agregar persona</button>
         </div>
       </div>
-      <div class="filter-pills" id="peopleAreaPills"></div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:6px;">
+        <div class="filter-pills" id="peopleAreaPills" style="margin-bottom:0;flex:1;"></div>
+        <select id="peopleEquipoFilter" class="select" style="min-width:130px;padding:6px 8px;font-size:12px;" onchange="setPeopleEquipoFilter(this.value)">
+          <option value="all">Equipo: Todos</option>
+        </select>
+      </div>
       <div class="people-hint">
         Toca cualquier persona para editar su nombre, área/línea, equipo, puesto o código. Los cambios se guardan al instante en el navegador y actualizan el autorrelleno. Para conservarlo fuera de este navegador basta con pulsar <strong>Guardar en Excel</strong> (o copia JSON).
       </div>
@@ -1132,10 +1181,11 @@
             <tr>
               <th style="width:42px;">#</th>
               <th>Nombre completo</th>
-              <th style="width:140px;">Área / Línea</th>
-              <th style="width:95px;">Equipo</th>
-              <th style="width:170px;">Puesto habitual</th>
-              <th style="width:70px;text-align:center;">Cód.</th>
+              <th style="width:120px;">Área / Línea</th>
+              <th style="width:110px;">Equipo</th>
+              <th style="width:175px;">Puesto habitual</th>
+              <th style="width:102px;text-align:center;">Poliv.</th>
+              <th style="width:62px;text-align:center;">Cód.</th>
             </tr>
           </thead>
           <tbody id="masterPeopleBody"></tbody>
@@ -1277,6 +1327,14 @@
         <label>Puesto habitual</label>
         <select id="pmPuestoSelect" class="select" onchange="onPmPuestoSelect()"></select>
         <input type="text" id="pmPuestoCustom" class="input hidden" style="margin-top:6px;" placeholder="Escribe el nombre del nuevo puesto...">
+      </div>
+      <div class="field" style="margin-top:10px;padding-top:10px;border-top:1px solid #334155;">
+        <label>Polivalencias — Líneas secundarias habilitadas</label>
+        <div id="pmPolivAreas" class="poliv-chips-grid"></div>
+      </div>
+      <div class="field" style="margin-top:10px;">
+        <label>Polivalencias — Puestos secundarios habilitados</label>
+        <div id="pmPolivPuestos" class="poliv-chips-grid"></div>
       </div>
     </div>
     <div class="modal-foot" style="justify-content:space-between;">
@@ -1526,7 +1584,7 @@
 <div id="toastContainer"></div>
 
 <script>
-const STORAGE_KEY = 'parte_prod_offline_v22';
+const STORAGE_KEY = 'parte_prod_offline_v23';
 const VIEW_MODE_KEY = 'parte_prod_offline_v13_viewmode';
 const INITIAL_DATA = {"plantillaList": [], "rtfList": [], "carretillerosList": [], "turnosList": ["Mañana", "Tarde", "Noche"], "codigosList": [{"code": "062", "desc": ""}, {"code": "061", "desc": ""}, {"code": "060", "desc": "Fundidor Roca"}, {"code": "058", "desc": "Fibrador Roca"}, {"code": "072", "desc": ""}, {"code": "071", "desc": ""}, {"code": "070", "desc": ""}, {"code": "075", "desc": "CPL Roca"}, {"code": "074", "desc": ""}, {"code": "029", "desc": ""}, {"code": "019", "desc": ""}, {"code": "067", "desc": ""}, {"code": "030", "desc": "Control Roca"}, {"code": "012", "desc": ""}, {"code": "011", "desc": ""}, {"code": "015", "desc": "Ayudante Roca"}, {"code": "026", "desc": ""}, {"code": "047", "desc": ""}, {"code": "049", "desc": ""}, {"code": "048", "desc": ""}, {"code": "050", "desc": "Op. Esp. Roca"}, {"code": "098", "desc": "Supl. M.O. Roca 1 Op."}, {"code": "099", "desc": "Supl. M.O. Roca +1 Op."}, {"code": "068", "desc": ""}, {"code": "090", "desc": ""}, {"code": "084", "desc": ""}, {"code": "045", "desc": ""}, {"code": "014", "desc": ""}, {"code": "046", "desc": "Carretillero B"}, {"code": "013", "desc": "Carretillero E"}, {"code": "016", "desc": "Carretillero Relevo / Bocadillo"}, {"code": "51", "desc": "Carretillero Roca"}, {"code": "020", "desc": ""}, {"code": "027", "desc": ""}, {"code": "125", "desc": "Formación Roca"}, {"code": "120", "desc": "Formación TEL"}, {"code": "40", "desc": "Exceso / Ausencia"}, {"code": "11/12", "desc": "Licencia Sindical"}, {"code": "1", "desc": ""}, {"code": "5", "desc": "Vacaciones"}, {"code": "6", "desc": ""}, {"code": "11", "desc": ""}, {"code": "19", "desc": ""}, {"code": "20", "desc": "Hora Extra Normal"}, {"code": "21", "desc": ""}], "rowPuestos": ["OTVC Fundidor", "OTVC Fibrador", "CPL Jefe de equipo", "OPL Control de Línea", "OEL Ayte. de Línea", "OEL Colocador 1", "OEL Enrolla/Embalad.", "OEL Multipack", "OEL Enfundadora", "Op. Especialista 1", "Op. Especialista 2", "Op. Especialista 3", "Carretilleros", "Carretilleros"], "teams": {"rtf": {"A1": {"code": "016", "name": ""}, "B1": {"code": "016", "name": ""}, "C1": {"code": "016", "name": ""}, "D1": {"code": "016", "name": ""}, "E": {"code": "016", "name": ""}, "JN": {"code": "016", "name": ""}, "LUIS": {"code": "016", "name": ""}}, "otvc": {"A1": {"fundidor": "", "fibrador": ""}, "A2": {"fundidor": "", "fibrador": ""}, "A1+A2": {"fundidor": "", "fibrador": ""}, "B1": {"fundidor": "", "fibrador": ""}, "B2": {"fundidor": "", "fibrador": ""}, "B1+B2": {"fundidor": "", "fibrador": ""}, "C1": {"fundidor": "", "fibrador": ""}, "C2": {"fundidor": "", "fibrador": ""}, "C1+C2": {"fundidor": "", "fibrador": ""}, "D1": {"fundidor": "", "fibrador": ""}, "D2": {"fundidor": "", "fibrador": ""}, "D1+D2": {"fundidor": "", "fibrador": ""}, "E": {"fundidor": "", "fibrador": ""}, "PARADA": {"fundidor": "", "fibrador": ""}}, "linea_b": {"names": ["B-1", "B-2", "B-3", "JN", "PARADA"], "data": {"B-1": {"CPL Jefe de equipo": "", "OPL Control de Línea": "", "OEL Ayte. de Línea": "", "OEL Colocador 1": "", "OEL Enrolla/Embalad.": "", "OEL Multipack": "", "OEL Enfundadora": "", "Op. Especialista 1": "", "Op. Especialista 2": "", "Op. Especialista 3": ""}, "B-2": {"CPL Jefe de equipo": "", "OPL Control de Línea": "", "OEL Ayte. de Línea": "", "OEL Colocador 1": "", "OEL Enrolla/Embalad.": "", "OEL Multipack": "", "OEL Enfundadora": "", "Op. Especialista 1": "", "Op. Especialista 2": "", "Op. Especialista 3": ""}, "B-3": {"CPL Jefe de equipo": "", "OPL Control de Línea": "", "OEL Ayte. de Línea": "", "OEL Colocador 1": "", "OEL Enrolla/Embalad.": "", "OEL Multipack": "", "OEL Enfundadora": "", "Op. Especialista 1": "", "Op. Especialista 2": "", "Op. Especialista 3": ""}, "JN": {"CPL Jefe de equipo": "", "OPL Control de Línea": "", "OEL Ayte. de Línea": "", "OEL Colocador 1": "", "OEL Enrolla/Embalad.": "", "OEL Multipack": "", "OEL Enfundadora": "", "Op. Especialista 1": "", "Op. Especialista 2": "", "Op. Especialista 3": ""}, "PARADA": {"CPL Jefe de equipo": "", "OPL Control de Línea": "", "OEL Ayte. de Línea": "", "OEL Colocador 1": "", "OEL Enrolla/Embalad.": "", "OEL Multipack": "", "OEL Enfundadora": "", "Op. Especialista 1": "", "Op. Especialista 2": "", "Op. Especialista 3": ""}}}, "linea_e": {"names": ["Ninguno", "A-1", "A-2", "B-1", "B-2", "C-1", "C-2", "D-1", "D-2", "E", "PARADA"], "data": {"Ninguno": {"CPL Jefe de equipo": "", "OPL Control de Línea": "", "OEL Ayte. de Línea": "", "OEL Colocador 1": "", "OEL Enrolla/Embalad.": "", "OEL Multipack": "", "OEL Enfundadora": "", "Op. Especialista 1": "", "Op. Especialista 2": "", "Op. Especialista 3": ""}, "A-1": {"CPL Jefe de equipo": "", "OPL Control de Línea": "", "OEL Ayte. de Línea": "", "OEL Colocador 1": "", "OEL Enrolla/Embalad.": "", "OEL Multipack": "", "OEL Enfundadora": "", "Op. Especialista 1": "", "Op. Especialista 2": "", "Op. Especialista 3": ""}, "A-2": {"CPL Jefe de equipo": "", "OPL Control de Línea": "", "OEL Ayte. de Línea": "", "OEL Colocador 1": "", "OEL Enrolla/Embalad.": "", "OEL Multipack": "", "OEL Enfundadora": "", "Op. Especialista 1": "", "Op. Especialista 2": "", "Op. Especialista 3": ""}, "B-1": {"CPL Jefe de equipo": "", "OPL Control de Línea": "", "OEL Ayte. de Línea": "", "OEL Colocador 1": "", "OEL Enrolla/Embalad.": "", "OEL Multipack": "", "OEL Enfundadora": "", "Op. Especialista 1": "", "Op. Especialista 2": "", "Op. Especialista 3": ""}, "B-2": {"CPL Jefe de equipo": "", "OPL Control de Línea": "", "OEL Ayte. de Línea": "", "OEL Colocador 1": "", "OEL Enrolla/Embalad.": "", "OEL Multipack": "", "OEL Enfundadora": "", "Op. Especialista 1": "", "Op. Especialista 2": "", "Op. Especialista 3": ""}, "C-1": {"CPL Jefe de equipo": "", "OPL Control de Línea": "", "OEL Ayte. de Línea": "", "OEL Colocador 1": "", "OEL Enrolla/Embalad.": "", "OEL Multipack": "", "OEL Enfundadora": "", "Op. Especialista 1": "", "Op. Especialista 2": "", "Op. Especialista 3": ""}, "C-2": {"CPL Jefe de equipo": "", "OPL Control de Línea": "", "OEL Ayte. de Línea": "", "OEL Colocador 1": "", "OEL Enrolla/Embalad.": "", "OEL Multipack": "", "OEL Enfundadora": "", "Op. Especialista 1": "", "Op. Especialista 2": "", "Op. Especialista 3": ""}, "D-1": {"CPL Jefe de equipo": "", "OPL Control de Línea": "", "OEL Ayte. de Línea": "", "OEL Colocador 1": "", "OEL Enrolla/Embalad.": "", "OEL Multipack": "", "OEL Enfundadora": "", "Op. Especialista 1": "", "Op. Especialista 2": "", "Op. Especialista 3": ""}, "D-2": {"CPL Jefe de equipo": "", "OPL Control de Línea": "", "OEL Ayte. de Línea": "", "OEL Colocador 1": "", "OEL Enrolla/Embalad.": "", "OEL Multipack": "", "OEL Enfundadora": "", "Op. Especialista 1": "", "Op. Especialista 2": "", "Op. Especialista 3": ""}, "E": {"CPL Jefe de equipo": "", "OPL Control de Línea": "", "OEL Ayte. de Línea": "", "OEL Colocador 1": "", "OEL Enrolla/Embalad.": "", "OEL Multipack": "", "OEL Enfundadora": "", "Op. Especialista 1": "", "Op. Especialista 2": "", "Op. Especialista 3": ""}, "PARADA": {"CPL Jefe de equipo": "", "OPL Control de Línea": "", "OEL Ayte. de Línea": "", "OEL Colocador 1": "", "OEL Enrolla/Embalad.": "", "OEL Multipack": "", "OEL Enfundadora": "", "Op. Especialista 1": "", "Op. Especialista 2": "", "Op. Especialista 3": ""}}}, "linea_roca": {"names": ["Ninguno", "A-1", "A-2", "B-1", "B-2", "C-1", "C-2", "D-1", "D-2", "E", "PARADA"], "data": {"Ninguno": {"OTVC Fundidor": "", "OTVC Fibrador": "", "CPL Jefe de equipo": "", "OPL Control de Línea": "", "OEL Ayte. de Línea": "", "OEL Colocador 1": "", "OEL Enrolla/Embalad.": "", "OEL Multipack": "", "OEL Enfundadora": "", "Op. Especialista 1": "", "Op. Especialista 2": "", "Op. Especialista 3": ""}, "A-1": {"OTVC Fundidor": "", "OTVC Fibrador": "", "CPL Jefe de equipo": "", "OPL Control de Línea": "", "OEL Ayte. de Línea": "", "OEL Colocador 1": "", "OEL Enrolla/Embalad.": "", "OEL Multipack": "", "OEL Enfundadora": "", "Op. Especialista 1": "", "Op. Especialista 2": "", "Op. Especialista 3": ""}, "A-2": {"OTVC Fundidor": "", "OTVC Fibrador": "", "CPL Jefe de equipo": "", "OPL Control de Línea": "", "OEL Ayte. de Línea": "", "OEL Colocador 1": "", "OEL Enrolla/Embalad.": "", "OEL Multipack": "", "OEL Enfundadora": "", "Op. Especialista 1": "", "Op. Especialista 2": "", "Op. Especialista 3": ""}, "B-1": {"OTVC Fundidor": "", "OTVC Fibrador": "", "CPL Jefe de equipo": "", "OPL Control de Línea": "", "OEL Ayte. de Línea": "", "OEL Colocador 1": "", "OEL Enrolla/Embalad.": "", "OEL Multipack": "", "OEL Enfundadora": "", "Op. Especialista 1": "", "Op. Especialista 2": "", "Op. Especialista 3": ""}, "B-2": {"OTVC Fundidor": "", "OTVC Fibrador": "", "CPL Jefe de equipo": "", "OPL Control de Línea": "", "OEL Ayte. de Línea": "", "OEL Colocador 1": "", "OEL Enrolla/Embalad.": "", "OEL Multipack": "", "OEL Enfundadora": "", "Op. Especialista 1": "", "Op. Especialista 2": "", "Op. Especialista 3": ""}, "C-1": {"OTVC Fundidor": "", "OTVC Fibrador": "", "CPL Jefe de equipo": "", "OPL Control de Línea": "", "OEL Ayte. de Línea": "", "OEL Colocador 1": "", "OEL Enrolla/Embalad.": "", "OEL Multipack": "", "OEL Enfundadora": "", "Op. Especialista 1": "", "Op. Especialista 2": "", "Op. Especialista 3": ""}, "C-2": {"OTVC Fundidor": "", "OTVC Fibrador": "", "CPL Jefe de equipo": "", "OPL Control de Línea": "", "OEL Ayte. de Línea": "", "OEL Colocador 1": "", "OEL Enrolla/Embalad.": "", "OEL Multipack": "", "OEL Enfundadora": "", "Op. Especialista 1": "", "Op. Especialista 2": "", "Op. Especialista 3": ""}, "D-1": {"OTVC Fundidor": "", "OTVC Fibrador": "", "CPL Jefe de equipo": "", "OPL Control de Línea": "", "OEL Ayte. de Línea": "", "OEL Colocador 1": "", "OEL Enrolla/Embalad.": "", "OEL Multipack": "", "OEL Enfundadora": "", "Op. Especialista 1": "", "Op. Especialista 2": "", "Op. Especialista 3": ""}, "D-2": {"OTVC Fundidor": "", "OTVC Fibrador": "", "CPL Jefe de equipo": "", "OPL Control de Línea": "", "OEL Ayte. de Línea": "", "OEL Colocador 1": "", "OEL Enrolla/Embalad.": "", "OEL Multipack": "", "OEL Enfundadora": "", "Op. Especialista 1": "", "Op. Especialista 2": "", "Op. Especialista 3": ""}, "E": {"OTVC Fundidor": "", "OTVC Fibrador": "", "CPL Jefe de equipo": "", "OPL Control de Línea": "", "OEL Ayte. de Línea": "", "OEL Colocador 1": "", "OEL Enrolla/Embalad.": "", "OEL Multipack": "", "OEL Enfundadora": "", "Op. Especialista 1": "", "Op. Especialista 2": "", "Op. Especialista 3": ""}, "PARADA": {"OTVC Fundidor": "", "OTVC Fibrador": "", "CPL Jefe de equipo": "", "OPL Control de Línea": "", "OEL Ayte. de Línea": "", "OEL Colocador 1": "", "OEL Enrolla/Embalad.": "", "OEL Multipack": "", "OEL Enfundadora": "", "Op. Especialista 1": "", "Op. Especialista 2": "", "Op. Especialista 3": ""}}}, "coquillas": {"names": ["Ninguno", "COQ-1", "COQ-2", "COQ-3", "PARADA"], "data": {"Ninguno": {"CPL Jefe de equipo": "", "OPL Control de Línea": "", "OEL Ayte. de Línea": "", "OEL Colocador 1": "", "OEL Enrolla/Embalad.": "", "OEL Multipack": "", "OEL Enfundadora": "", "Op. Especialista 1": "", "Op. Especialista 2": "", "Op. Especialista 3": ""}, "COQ-1": {"CPL Jefe de equipo": "", "OPL Control de Línea": "", "OEL Ayte. de Línea": "", "OEL Colocador 1": "", "OEL Enrolla/Embalad.": "", "OEL Multipack": "", "OEL Enfundadora": "", "Op. Especialista 1": "", "Op. Especialista 2": "", "Op. Especialista 3": ""}, "COQ-2": {"CPL Jefe de equipo": "", "OPL Control de Línea": "", "OEL Ayte. de Línea": "", "OEL Colocador 1": "", "OEL Enrolla/Embalad.": "", "OEL Multipack": "", "OEL Enfundadora": "", "Op. Especialista 1": "", "Op. Especialista 2": "", "Op. Especialista 3": ""}, "COQ-3": {"CPL Jefe de equipo": "", "OPL Control de Línea": "", "OEL Ayte. de Línea": "", "OEL Colocador 1": "", "OEL Enrolla/Embalad.": "", "OEL Multipack": "", "OEL Enfundadora": "", "Op. Especialista 1": "", "Op. Especialista 2": "", "Op. Especialista 3": ""}, "PARADA": {"CPL Jefe de equipo": "", "OPL Control de Línea": "", "OEL Ayte. de Línea": "", "OEL Colocador 1": "", "OEL Enrolla/Embalad.": "", "OEL Multipack": "", "OEL Enfundadora": "", "Op. Especialista 1": "", "Op. Especialista 2": "", "Op. Especialista 3": ""}}}}, "sheetOrder": ["PLANTILLA"], "sheets": {"PLANTILLA": {"turno": "Mañana", "fecha": "", "rtfCode": "016", "rtfName": "", "teams": {"rtf": "", "otvc": "", "linea_b": "", "linea_e": "", "linea_e_sup": "", "coquillas": "", "roca": "", "roca_sup": "", "car_b": "", "car_e": "", "car_coq": "", "car_roca1": "", "car_roca2": "", "fibrador": ""}, "rows": [{"puesto": "OTVC Fundidor", "lb": {"c": "062", "n": "", "a": ""}, "le": {"c": "", "n": "", "a": ""}, "coq": {"c": "", "n": "", "a": ""}, "roca": {"c": "060", "n": "", "a": ""}, "form": {"c": "125", "n": "", "a": ""}}, {"puesto": "OTVC Fibrador", "lb": {"c": "061", "n": "", "a": ""}, "le": {"c": "", "n": "", "a": ""}, "coq": {"c": "", "n": "", "a": ""}, "roca": {"c": "058", "n": "", "a": ""}, "form": {"c": "125", "n": "", "a": ""}}, {"puesto": "CPL Jefe de equipo", "lb": {"c": "072", "n": "", "a": ""}, "le": {"c": "071", "n": "", "a": ""}, "coq": {"c": "070", "n": "", "a": ""}, "roca": {"c": "075", "n": "", "a": ""}, "form": {"c": "125", "n": "", "a": ""}}, {"puesto": "OPL Control de Línea", "lb": {"c": "029", "n": "", "a": ""}, "le": {"c": "019", "n": "", "a": ""}, "coq": {"c": "067", "n": "", "a": ""}, "roca": {"c": "030", "n": "", "a": ""}, "form": {"c": "6", "n": "", "a": ""}}, {"puesto": "OEL Ayte. de Línea", "lb": {"c": "012", "n": "", "a": ""}, "le": {"c": "011", "n": "", "a": ""}, "coq": {"c": "", "n": "", "a": ""}, "roca": {"c": "015", "n": "", "a": ""}, "form": {"c": "5", "n": "", "a": ""}}, {"puesto": "OEL Colocador 1", "lb": {"c": "026", "n": "", "a": ""}, "le": {"c": "", "n": "", "a": ""}, "coq": {"c": "", "n": "", "a": ""}, "roca": {"c": "", "n": "", "a": ""}, "form": {"c": "11", "n": "", "a": ""}}, {"puesto": "OEL Enrolla/Embalad.", "lb": {"c": "047", "n": "", "a": ""}, "le": {"c": "049", "n": "", "a": ""}, "coq": {"c": "", "n": "", "a": ""}, "roca": {"c": "050", "n": "", "a": ""}, "form": {"c": "1", "n": "", "a": ""}}, {"puesto": "OEL Multipack", "lb": {"c": "047", "n": "", "a": ""}, "le": {"c": "049", "n": "", "a": ""}, "coq": {"c": "", "n": "", "a": ""}, "roca": {"c": "050", "n": "", "a": ""}, "form": {"c": "5", "n": "", "a": ""}}, {"puesto": "OEL Enfundadora", "lb": {"c": "047", "n": "", "a": ""}, "le": {"c": "049", "n": "", "a": ""}, "coq": {"c": "048", "n": "", "a": ""}, "roca": {"c": "098", "n": "", "a": ""}, "form": {"c": "5", "n": "", "a": ""}}, {"puesto": "Op. Especialista 1", "lb": {"c": "", "n": "", "a": ""}, "le": {"c": "", "n": "", "a": ""}, "coq": {"c": "068", "n": "", "a": ""}, "roca": {"c": "", "n": "", "a": ""}, "form": {"c": "40", "n": "", "a": ""}}, {"puesto": "Op. Especialista 2", "lb": {"c": "", "n": "", "a": ""}, "le": {"c": "", "n": "", "a": ""}, "coq": {"c": "", "n": "", "a": ""}, "roca": {"c": "090", "n": "", "a": ""}, "form": {"c": "5", "n": "", "a": ""}}, {"puesto": "Op. Especialista 3", "lb": {"c": "", "n": "", "a": ""}, "le": {"c": "", "n": "", "a": ""}, "coq": {"c": "", "n": "", "a": ""}, "roca": {"c": "", "n": "", "a": ""}, "form": {"c": "5", "n": "", "a": ""}}, {"puesto": "Carretilleros", "lb": {"c": "", "n": "", "a": ""}, "le": {"c": "", "n": "", "a": ""}, "coq": {"c": "", "n": "", "a": ""}, "roca": {"c": "", "n": "", "a": ""}, "form": {"c": "1", "n": "", "a": ""}}, {"puesto": "Carretilleros", "lb": {"c": "046", "n": "", "a": ""}, "le": {"c": "013", "n": "", "a": ""}, "coq": {"c": "016", "n": "", "a": ""}, "roca": {"c": "51", "n": "", "a": ""}, "form": {"c": "5", "n": "", "a": ""}}], "highlights": {}, "obs": {"personal": "", "linea_b": "", "linea_e": "", "linea_c": "", "aguas": "", "encolado": "", "roca": ""}, "hlHeader": {"n3": false, "o3": false}, "formGreen": {}}}};
 
@@ -1746,6 +1804,8 @@ function syncActiveMonthRefs(targetYm) {
 }
 function migrateLegacyToMonthly(p) {
   const ymNow = currentYearMonth();
+  if (!p.personMeta || typeof p.personMeta !== 'object') p.personMeta = {};
+  if (!p.polivalencias || typeof p.polivalencias !== 'object') p.polivalencias = {};
   if (!p.plantillaTemplate) {
     p.plantillaTemplate = p.sheets && p.sheets.PLANTILLA ? clone(p.sheets.PLANTILLA) : clone(INITIAL_DATA.sheets.PLANTILLA);
   }
@@ -1957,7 +2017,7 @@ function defaultState() {
 
 let state = (() => {
   try {
-    const keys = [STORAGE_KEY, 'parte_prod_offline_v21', 'parte_prod_offline_v20', 'parte_prod_offline_v19', 'parte_prod_offline_v18', 'parte_prod_offline_v17', 'parte_prod_offline_v16', 'parte_prod_offline_v15', 'parte_prod_offline_v14'];
+    const keys = [STORAGE_KEY, 'parte_prod_offline_v22', 'parte_prod_offline_v21', 'parte_prod_offline_v20', 'parte_prod_offline_v19', 'parte_prod_offline_v18', 'parte_prod_offline_v17', 'parte_prod_offline_v16', 'parte_prod_offline_v15', 'parte_prod_offline_v14'];
     for (const k of keys) {
       const raw = localStorage.getItem(k);
       if (!raw) continue;
@@ -3369,6 +3429,280 @@ function syncObsFromSheet(k, val) {
   persist();
 }
 
+
+/* ===== V23: POLIVALENCIAS, SWAP 2-TOQUES, COBERTURA Y FILTROS RÁPIDOS ===== */
+const POLIV_AREA_OPTIONS = [
+  { key: 'linea_b', label: 'Línea B' },
+  { key: 'linea_e', label: 'Línea E' },
+  { key: 'coquillas', label: 'Coquillas' },
+  { key: 'linea_roca', label: 'Roca' },
+  { key: 'otvc', label: 'OTVC / TEL' },
+  { key: 'carretilleros', label: 'Carretilleros' },
+  { key: 'rtf', label: 'RTF' }
+];
+let swapMode = false;
+let swapSource = null;
+let peopleEquipoFilter = 'all';
+let pmPolivDraft = { areas: [], puestos: [] };
+let quickPolivName = null;
+let quickPolivDraft = { areas: [], puestos: [] };
+
+function ensurePolivStore() {
+  if (!state.polivalencias || typeof state.polivalencias !== 'object') state.polivalencias = {};
+  if (!state.personMeta || typeof state.personMeta !== 'object') state.personMeta = {};
+}
+function getPersonPolivalencias(name) {
+  ensurePolivStore();
+  if (!name) return { areas: [], puestos: [] };
+  const exact = state.polivalencias[name] || (state.personMeta[name] && state.personMeta[name].polivalencias);
+  if (exact && typeof exact === 'object') {
+    return {
+      areas: Array.isArray(exact.areas) ? exact.areas.slice() : [],
+      puestos: Array.isArray(exact.puestos) ? exact.puestos.slice() : []
+    };
+  }
+  const t = normMatchName(name);
+  const foundKey = Object.keys(state.polivalencias).find(k => normMatchName(k) === t);
+  if (foundKey) {
+    const p = state.polivalencias[foundKey] || {};
+    return {
+      areas: Array.isArray(p.areas) ? p.areas.slice() : [],
+      puestos: Array.isArray(p.puestos) ? p.puestos.slice() : []
+    };
+  }
+  return { areas: [], puestos: [] };
+}
+function setPersonPolivalencias(name, poliv) {
+  ensurePolivStore();
+  const clean = {
+    areas: Array.from(new Set((poliv && poliv.areas) || [])).filter(Boolean),
+    puestos: Array.from(new Set((poliv && poliv.puestos) || [])).filter(Boolean)
+  };
+  if (clean.areas.length || clean.puestos.length) {
+    state.polivalencias[name] = clean;
+  } else {
+    delete state.polivalencias[name];
+  }
+  if (state.personMeta[name]) {
+    if (clean.areas.length || clean.puestos.length) state.personMeta[name].polivalencias = clean;
+    else delete state.personMeta[name].polivalencias;
+  }
+}
+function countPersonPoliv(name) {
+  const p = getPersonPolivalencias(name);
+  return p.areas.length + p.puestos.length;
+}
+function getUniquePuestosForPoliv() {
+  const set = new Set();
+  (state.rowPuestos || []).forEach(p => { if (p && String(p).trim()) set.add(String(p).trim()); });
+  return Array.from(set);
+}
+function isPolivalenteForSlot(name, targetArea, targetPuesto) {
+  if (!name) return false;
+  const pol = getPersonPolivalencias(name);
+  if (!pol.areas.length && !pol.puestos.length) return false;
+  const areaOk = !targetArea || targetArea === 'all' || pol.areas.includes(targetArea) ||
+    ((targetArea === 'linea_b' || targetArea === 'linea_e') && pol.areas.includes('otvc') && /otvc/i.test(targetPuesto || '')) ||
+    (pol.areas.includes('carretilleros') && /carret/i.test(targetPuesto || ''));
+  const puestoOk = !targetPuesto || pol.puestos.some(p => puestoMatchesTarget(p, targetPuesto));
+  if (pol.puestos.length && pol.areas.length) {
+    return puestoOk && (areaOk || pol.areas.includes(targetArea));
+  }
+  if (pol.puestos.length) return puestoOk;
+  return areaOk && targetArea && targetArea !== 'all';
+}
+function getCellCoverageStatus(name, gk, rowPuesto, ri) {
+  const clean = String(name || '').trim();
+  if (!clean || gk === 'form') return 'empty';
+  const targetArea = gkToLineArea(gk);
+  const info = getPersonInfo(clean);
+  const known = !!(info.area || info.puesto || info.equipo || (state.plantillaList || []).some(n => normMatchName(n) === normMatchName(clean)));
+  if (!known) return 'unknown';
+  const samePuesto = rowPuesto ? puestoMatchesTarget(info.puesto, rowPuesto) : false;
+  const sameArea = personMatchesArea(info, 'esta', targetArea, ri);
+  if (samePuesto && sameArea) return 'titular';
+  if (isPolivalenteForSlot(clean, targetArea, rowPuesto)) return 'poliv';
+  return 'warn';
+}
+
+function renderPolivChipGroup(containerId, items, selectedArr, onToggleFn) {
+  const box = document.getElementById(containerId);
+  if (!box) return;
+  box.innerHTML = '';
+  items.forEach(item => {
+    const val = typeof item === 'string' ? item : item.key;
+    const lbl = typeof item === 'string' ? item : item.label;
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'poliv-chip' + (selectedArr.includes(val) ? ' on' : '');
+    b.textContent = (selectedArr.includes(val) ? '✓ ' : '') + lbl;
+    b.onclick = () => onToggleFn(val);
+    box.appendChild(b);
+  });
+}
+function togglePmPolivArea(val) {
+  const i = pmPolivDraft.areas.indexOf(val);
+  if (i >= 0) pmPolivDraft.areas.splice(i, 1); else pmPolivDraft.areas.push(val);
+  renderPolivChipGroup('pmPolivAreas', POLIV_AREA_OPTIONS, pmPolivDraft.areas, togglePmPolivArea);
+}
+function togglePmPolivPuesto(val) {
+  const i = pmPolivDraft.puestos.indexOf(val);
+  if (i >= 0) pmPolivDraft.puestos.splice(i, 1); else pmPolivDraft.puestos.push(val);
+  renderPolivChipGroup('pmPolivPuestos', getUniquePuestosForPoliv(), pmPolivDraft.puestos, togglePmPolivPuesto);
+}
+function toggleQuickPolivArea(val) {
+  const i = quickPolivDraft.areas.indexOf(val);
+  if (i >= 0) quickPolivDraft.areas.splice(i, 1); else quickPolivDraft.areas.push(val);
+  renderPolivChipGroup('quickPolivAreas', POLIV_AREA_OPTIONS, quickPolivDraft.areas, toggleQuickPolivArea);
+}
+function toggleQuickPolivPuesto(val) {
+  const i = quickPolivDraft.puestos.indexOf(val);
+  if (i >= 0) quickPolivDraft.puestos.splice(i, 1); else quickPolivDraft.puestos.push(val);
+  renderPolivChipGroup('quickPolivPuestos', getUniquePuestosForPoliv(), quickPolivDraft.puestos, toggleQuickPolivPuesto);
+}
+function openPolivalenciaModal(name) {
+  quickPolivName = name;
+  quickPolivDraft = getPersonPolivalencias(name);
+  document.getElementById('polivModalTitle').textContent = `Polivalencias — ${name}`;
+  renderPolivChipGroup('quickPolivAreas', POLIV_AREA_OPTIONS, quickPolivDraft.areas, toggleQuickPolivArea);
+  renderPolivChipGroup('quickPolivPuestos', getUniquePuestosForPoliv(), quickPolivDraft.puestos, toggleQuickPolivPuesto);
+  openModal('modalPolivalencia');
+}
+function saveQuickPolivModal() {
+  if (!quickPolivName) return;
+  setPersonPolivalencias(quickPolivName, quickPolivDraft);
+  closeModal('modalPolivalencia');
+  renderMasterPeople();
+  renderSheetView();
+  persist();
+  toast(`Polivalencias guardadas para ${quickPolivName}`, 'ok');
+}
+
+/* Swap / Mover en 2 toques */
+function updateSwapUI() {
+  const btn = document.getElementById('btnToggleSwap');
+  const banner = document.getElementById('swapStatusBanner');
+  const txt = document.getElementById('swapStatusText');
+  const tbl = document.getElementById('excelSheetTable');
+  if (btn) btn.classList.toggle('active', swapMode);
+  if (banner) banner.classList.toggle('hidden', !swapMode);
+  if (tbl) tbl.classList.toggle('swap-mode-on', swapMode);
+  if (txt) {
+    if (!swapSource) txt.textContent = 'Paso 1: toca el operario que quieres mover o intercambiar';
+    else txt.innerHTML = `Paso 2: origen <strong>${esc(swapSource.name)}</strong> · toca otra casilla (vacía = mover, ocupada = intercambiar)`;
+  }
+}
+function toggleSwapMode() {
+  swapMode = !swapMode;
+  swapSource = null;
+  updateSwapUI();
+  renderSheetView();
+}
+function cancelSwapMode() {
+  swapMode = false;
+  swapSource = null;
+  updateSwapUI();
+  renderSheetView();
+}
+function swapOrMoveCell(src, dst) {
+  const s = state.sheets[state.activeSheet];
+  if (!s || !s.rows) return false;
+  const sRow = s.rows[src.ri];
+  const dRow = s.rows[dst.ri];
+  if (!sRow || !dRow || !sRow[src.gk] || !dRow[dst.gk]) return false;
+  const srcName = sRow[src.gk].n || '';
+  const dstName = dRow[dst.gk].n || '';
+  s.highlights = s.highlights || {};
+  const srcHlKey = `${src.ri}_${src.gk}_n`;
+  const dstHlKey = `${dst.ri}_${dst.gk}_n`;
+  const srcHl = !!s.highlights[srcHlKey];
+  const dstHl = !!s.highlights[dstHlKey];
+
+  sRow[src.gk].n = dstName;
+  dRow[dst.gk].n = srcName;
+  if (dstHl) s.highlights[srcHlKey] = true; else delete s.highlights[srcHlKey];
+  if (srcHl) s.highlights[dstHlKey] = true; else delete s.highlights[dstHlKey];
+
+  swapMode = false;
+  swapSource = null;
+  updateSwapUI();
+  renderSheetView();
+  persist();
+  if (dstName) toast(`Intercambiados: ${srcName} ⇄ ${dstName}`, 'ok');
+  else toast(`Movido: ${srcName}`, 'ok');
+  return true;
+}
+function handleSwapCellTap(ri, gk) {
+  const s = state.sheets[state.activeSheet];
+  if (!s || !s.rows || !s.rows[ri] || !s.rows[ri][gk]) return;
+  const curName = (s.rows[ri][gk].n || '').trim();
+  if (!swapSource) {
+    if (!curName) {
+      toast('Elige primero una casilla ocupada para mover o intercambiar', 'warn');
+      return;
+    }
+    swapSource = { ri, gk, sub: 'n', name: curName };
+    updateSwapUI();
+    renderSheetView();
+    return;
+  }
+  if (swapSource.ri === ri && swapSource.gk === gk) {
+    swapSource = null;
+    updateSwapUI();
+    renderSheetView();
+    toast('Selección cancelada', 'info');
+    return;
+  }
+  swapOrMoveCell(swapSource, { ri, gk, sub: 'n' });
+}
+
+/* Quick inline Equipo & Puesto updates in Equipos y Personal */
+function setPeopleEquipoFilter(val) {
+  peopleEquipoFilter = val || 'all';
+  renderMasterPeople();
+}
+function populatePeopleEquipoFilter() {
+  const sel = document.getElementById('peopleEquipoFilter');
+  if (!sel) return;
+  const cur = peopleEquipoFilter || 'all';
+  const eqSet = new Set();
+  (state.plantillaList || []).forEach(n => {
+    const info = getPersonInfo(n);
+    if (info.equipo) eqSet.add(info.equipo);
+  });
+  Object.values(state.teams || {}).forEach(blk => {
+    if (blk && Array.isArray(blk.names)) {
+      blk.names.forEach(x => { if (x && x !== 'Ninguno' && x !== 'PARADA') eqSet.add(x); });
+    }
+  });
+  const sorted = Array.from(eqSet).sort((a, b) => a.localeCompare(b, 'es'));
+  sel.innerHTML = `<option value="all">Equipo: Todos</option>` +
+    sorted.map(eq => `<option value="${esc(eq)}" ${eq === cur ? 'selected' : ''}>${esc(eq)}</option>`).join('');
+  if (cur !== 'all' && !eqSet.has(cur)) peopleEquipoFilter = 'all';
+}
+function quickUpdatePersonSlot(name, field, value) {
+  if (!name) return;
+  const info = getPersonInfo(name);
+  const nextArea = info.area || '';
+  const nextEquipo = field === 'equipo' ? value : (info.equipo || '');
+  const nextPuesto = field === 'puesto' ? value : (info.puesto || '');
+  const nextCodigo = info.codigo || '';
+  const existingPoliv = getPersonPolivalencias(name);
+  state.personMeta = state.personMeta || {};
+  removePersonFromTeams(name);
+  assignPersonToTeam(name, nextArea, nextEquipo, nextPuesto, nextCodigo);
+  state.personMeta[name] = { area: nextArea, equipo: nextEquipo, puesto: nextPuesto, codigo: nextCodigo };
+  setPersonPolivalencias(name, existingPoliv);
+  if (String(nextPuesto || '').toLowerCase().includes('carret') && !state.carretillerosList.some(c => normMatchName(c) === normMatchName(name))) {
+    state.carretillerosList.push(name);
+  }
+  renderMasterPeople();
+  renderMasterTeamMatrix();
+  renderSheetView();
+  persist();
+  toast(`Actualizado ${field === 'equipo' ? 'equipo' : 'puesto'} de ${name}`, 'ok');
+}
+
 function renderSheetView() {
   renderSheetTabs();
   const s = state.sheets[state.activeSheet];
@@ -3447,12 +3781,24 @@ function renderSheetView() {
         <td class="${cHl?'excel-yellow':''}">
           <button type="button" class="cell-code-btn" onclick="openCellPicker(${i},'${gk}','c','code')">${esc(g.c||'')}</button>
         </td>
-        <td class="${nHl?'excel-yellow':(isFormGreen?'excel-green-cell':'')}">
-          ${isFormCol
-            ? `<button type="button" class="cell-btn" onclick="openFormacionModal(${i})" title="Editar Formación (texto libre, trabajador y verde opcional)"><span>${esc(g.n||'')}</span></button>`
-            : `<button type="button" class="cell-btn" onclick="openCellPicker(${i},'${gk}','n','person')"><span>${esc(g.n||'')}</span><span class="hl-dot ${nHl?'on':''}" title="Resaltar amarillo" onclick="event.stopPropagation();toggleCellHl(${i},'${gk}','n')">★</span></button>`
+        ${(() => {
+          const isSwapSrc = swapMode && swapSource && swapSource.ri === i && swapSource.gk === gk;
+          const cov = (!isFormCol && g.n) ? getCellCoverageStatus(g.n, gk, row.puesto || state.rowPuestos[i] || '', i) : 'empty';
+          const tdCls = [
+            nHl ? 'excel-yellow' : (isFormGreen ? 'excel-green-cell' : ''),
+            isSwapSrc ? 'swap-src-cell' : '',
+            (!isFormCol && swapMode) ? 'swap-target-cell' : '',
+            cov === 'warn' ? 'cov-warn-td' : ''
+          ].filter(Boolean).join(' ');
+          const covBadge = cov === 'poliv'
+            ? `<span class="cell-cov-poliv no-print" title="Cubriendo como polivalente">Poliv.</span>`
+            : (cov === 'warn' ? `<span class="cell-cov-warn no-print" title="No es titular ni polivalente para este puesto/línea">!</span>` : '');
+          const cellTitle = cov === 'warn' ? ' title="Aviso: no es titular ni polivalente para este puesto/línea"' : (cov === 'poliv' ? ' title="Polivalente habilitado para este puesto/línea"' : '');
+          if (isFormCol) {
+            return `<td class="${tdCls}"><button type="button" class="cell-btn" onclick="openFormacionModal(${i})" title="Editar Formación (texto libre, trabajador y verde opcional)"><span>${esc(g.n||'')}</span></button></td>`;
           }
-        </td>
+          return `<td class="${tdCls}"${cellTitle}><button type="button" class="cell-btn" onclick="openCellPicker(${i},'${gk}','n','person')"><span style="display:inline-flex;align-items:center;min-width:0;overflow:hidden;"><span style="overflow:hidden;text-overflow:ellipsis;">${esc(g.n||'')}</span>${covBadge}</span><span class="hl-dot ${nHl?'on':''}" title="Resaltar amarillo" onclick="event.stopPropagation();toggleCellHl(${i},'${gk}','n')">★</span></button></td>`;
+        })()}
         <td class="${aHl?'excel-yellow':''}">
           <input class="aux-input" value="${esc(g.a||'')}" onchange="updateAux(${i},'${gk}',this.value)" title="Código extra / movimiento">
         </td>
@@ -3482,6 +3828,7 @@ function renderSheetView() {
     `<div class="legend-chip"><span class="legend-code">${esc(c.code)}</span>${c.desc ? `<span>${esc(c.desc)}</span>` : ''}</div>`
   ).join('');
   if (typeof updateCodesAccLabel === 'function') updateCodesAccLabel();
+  if (typeof updateSwapUI === 'function') updateSwapUI();
 }
 
 function updateMeta(k, v) {
@@ -3998,17 +4345,24 @@ function buildSmartPeopleList(opts) {
   const allEntries = (state.plantillaList || []).map(name => {
     const info = getPersonInfo(name);
     const samePuesto = targetPuesto ? puestoMatchesTarget(info.puesto, targetPuesto) : false;
-    return { name, info, samePuesto };
+    const sameArea = personMatchesArea(info, 'esta', targetArea, targetRi);
+    const isTitular = !!(samePuesto && sameArea);
+    const isPoliv = !isTitular && isPolivalenteForSlot(name, targetArea, targetPuesto);
+    const tier = isTitular ? 1 : (isPoliv ? 2 : 3);
+    return { name, info, samePuesto, isTitular, isPoliv, tier };
   });
 
   let fallbackUsed = false;
-  let pool = allEntries.filter(e => personMatchesArea(e.info, areaKey, targetArea, targetRi));
+  let pool = allEntries.filter(e => {
+    if (areaKey === 'esta' && e.isPoliv) return true;
+    return personMatchesArea(e.info, areaKey, targetArea, targetRi);
+  });
   if (areaKey === 'esta' && pool.length === 0) {
     pool = allEntries.slice();
     fallbackUsed = true;
   }
   if (onlyPuesto && targetPuesto) {
-    pool = pool.filter(e => e.samePuesto);
+    pool = pool.filter(e => e.samePuesto || e.isPoliv);
   }
   if (q) {
     pool = pool.filter(e =>
@@ -4019,8 +4373,8 @@ function buildSmartPeopleList(opts) {
     );
   }
   pool.sort((a, b) => {
-    if (sortMode === 'puesto' && targetPuesto) {
-      if (a.samePuesto !== b.samePuesto) return a.samePuesto ? -1 : 1;
+    if (sortMode === 'puesto') {
+      if (a.tier !== b.tier) return a.tier - b.tier;
     }
     return a.name.localeCompare(b.name, 'es');
   });
@@ -4038,7 +4392,9 @@ function createPersonPickerButton(entry, onPick) {
   b.type = 'button';
   b.className = 'picker-item';
   const sub = formatPersonSub(entry.info);
-  const badge = entry.samePuesto ? `<span class="picker-badge-puesto">Este puesto</span>` : '';
+  const badge = entry.isTitular
+    ? `<span class="picker-badge-puesto">Titular</span>`
+    : (entry.isPoliv ? `<span class="picker-badge-poliv">Poliv.</span>` : (entry.samePuesto ? `<span class="picker-badge-puesto">Este puesto</span>` : ''));
   b.innerHTML = `<div class="picker-item-main"><span class="picker-item-name">${esc(entry.name)}</span><span class="picker-item-sub">${esc(sub)}</span></div>${badge}`;
   b.onclick = () => onPick(entry.name);
   return b;
@@ -4153,6 +4509,10 @@ function renderPickerFilterBar() {
   box.innerHTML = `<div class="picker-filter-row">${lineBtns}</div><div class="picker-filter-row">${sortBtns}</div>`;
 }
 function openCellPicker(ri, gk, sub, mode) {
+  if (swapMode && mode === 'person' && gk !== 'form') {
+    handleSwapCellTap(ri, gk);
+    return;
+  }
   const s = state.sheets[state.activeSheet];
   const puesto = (s && s.rows && s.rows[ri] && s.rows[ri].puesto) || (state.rowPuestos && state.rowPuestos[ri]) || '';
   const lineLabels = { lb:'Línea B', le:'Línea E', coq:'Coquillas', roca:'Roca', form:'Formación' };
@@ -4227,7 +4587,16 @@ function renderPicker() {
       list.innerHTML = `<div class="picker-meta-note" style="padding:10px;text-align:center;">No hay personas con este filtro. Pulsa "Todos" o desactiva "Solo este puesto".</div>`;
       return;
     }
+    let lastTier = -1;
+    const useGroups = pickerFilterState.sort === 'puesto' && res.items.some(e => e.tier === 1 || e.tier === 2);
     res.items.slice(0, 120).forEach(entry => {
+      if (useGroups && entry.tier !== lastTier) {
+        lastTier = entry.tier;
+        const hdr = document.createElement('div');
+        hdr.className = 'picker-group-hdr ' + (entry.tier === 1 ? 'grp-titular' : (entry.tier === 2 ? 'grp-poliv' : ''));
+        hdr.textContent = entry.tier === 1 ? 'Titulares de este puesto / equipo' : (entry.tier === 2 ? 'Polivalentes habilitados' : 'Resto de la plantilla');
+        list.appendChild(hdr);
+      }
       list.appendChild(createPersonPickerButton(entry, (n) => applyPickerValue(n)));
     });
   }
@@ -4443,9 +4812,11 @@ function renderPeopleAreaPills() {
 
 function renderMasterPeople() {
   renderPeopleAreaPills();
+  populatePeopleEquipoFilter();
   const q = ((document.getElementById('peopleSearch') && document.getElementById('peopleSearch').value) || '').trim().toLowerCase();
   const tb = document.getElementById('masterPeopleBody');
   tb.innerHTML = '';
+  const allPuestos = getUniquePuestosForPoliv();
   const rows = state.plantillaList.map(n => ({ name: n, info: getPersonInfo(n) })).filter(({ name, info }) => {
     if (peopleAreaFilter !== 'all') {
       const ak = info.area || 'none';
@@ -4455,6 +4826,9 @@ function renderMasterPeople() {
       } else if (ak !== peopleAreaFilter) {
         return false;
       }
+    }
+    if (peopleEquipoFilter && peopleEquipoFilter !== 'all') {
+      if ((info.equipo || '') !== peopleEquipoFilter) return false;
     }
     if (q) {
       const hay = `${name} ${areaLabel(info.area)} ${info.equipo} ${info.puesto} ${info.codigo}`.toLowerCase();
@@ -4467,16 +4841,55 @@ function renderMasterPeople() {
   rows.forEach(({ name, info }, i) => {
     const tr = document.createElement('tr');
     tr.className = 'person-row';
-    tr.onclick = () => openPersonModal(name);
     const badgeCls = 'area-badge a-' + (info.area || 'none');
-    tr.innerHTML = `
-      <td>${i+1}</td>
-      <td><strong>${esc(name)}</strong></td>
-      <td><span class="${badgeCls}">${esc(areaLabel(info.area))}</span></td>
-      <td>${esc(info.equipo || '—')}</td>
-      <td>${esc(info.puesto || '—')}</td>
-      <td style="text-align:center;">${esc(info.codigo || '—')}</td>
-    `;
+    const eqOpts = getExistingTeamsForArea(info.area || '');
+    const mergedEq = Array.from(new Set(eqOpts.concat(info.equipo ? [info.equipo] : [])));
+    const mergedPuestos = Array.from(new Set(allPuestos.concat(info.puesto ? [info.puesto] : [])));
+    const polCnt = countPersonPoliv(name);
+
+    const tdNum = document.createElement('td'); tdNum.textContent = i + 1;
+    const tdName = document.createElement('td');
+    tdName.style.cursor = 'pointer';
+    tdName.innerHTML = `<strong>${esc(name)}</strong>`;
+    tdName.onclick = () => openPersonModal(name);
+
+    const tdArea = document.createElement('td');
+    tdArea.style.cursor = 'pointer';
+    tdArea.innerHTML = `<span class="${badgeCls}">${esc(areaLabel(info.area))}</span>`;
+    tdArea.onclick = () => openPersonModal(name);
+
+    const tdEq = document.createElement('td');
+    const selEq = document.createElement('select');
+    selEq.className = 'inline-master-sel';
+    selEq.innerHTML = `<option value="">—</option>` + mergedEq.map(eq => `<option value="${esc(eq)}" ${eq === info.equipo ? 'selected' : ''}>${esc(eq)}</option>`).join('');
+    selEq.onclick = (ev) => ev.stopPropagation();
+    selEq.onchange = (ev) => { ev.stopPropagation(); quickUpdatePersonSlot(name, 'equipo', selEq.value); };
+    tdEq.appendChild(selEq);
+
+    const tdPuesto = document.createElement('td');
+    const selP = document.createElement('select');
+    selP.className = 'inline-master-sel';
+    selP.innerHTML = `<option value="">—</option>` + mergedPuestos.map(p => `<option value="${esc(p)}" ${p === info.puesto ? 'selected' : ''}>${esc(p)}</option>`).join('');
+    selP.onclick = (ev) => ev.stopPropagation();
+    selP.onchange = (ev) => { ev.stopPropagation(); quickUpdatePersonSlot(name, 'puesto', selP.value); };
+    tdPuesto.appendChild(selP);
+
+    const tdPol = document.createElement('td');
+    tdPol.style.textAlign = 'center';
+    const bPol = document.createElement('button');
+    bPol.type = 'button';
+    bPol.className = 'poliv-row-btn' + (polCnt > 0 ? ' has-poliv' : '');
+    bPol.textContent = polCnt > 0 ? `Poliv. (${polCnt})` : 'Poliv. +';
+    bPol.onclick = (ev) => { ev.stopPropagation(); openPolivalenciaModal(name); };
+    tdPol.appendChild(bPol);
+
+    const tdCod = document.createElement('td');
+    tdCod.style.textAlign = 'center';
+    tdCod.style.cursor = 'pointer';
+    tdCod.textContent = info.codigo || '—';
+    tdCod.onclick = () => openPersonModal(name);
+
+    tr.append(tdNum, tdName, tdArea, tdEq, tdPuesto, tdPol, tdCod);
     tb.appendChild(tr);
   });
 }
@@ -4566,6 +4979,9 @@ function openPersonModal(name) {
   document.getElementById('pmCodigo').value = info.codigo || '';
   populatePmEquipoSelect(info.area || '', info.equipo || '');
   populatePmPuestoSelect(info.puesto || '');
+  pmPolivDraft = pmEditingName ? getPersonPolivalencias(pmEditingName) : { areas: [], puestos: [] };
+  renderPolivChipGroup('pmPolivAreas', POLIV_AREA_OPTIONS, pmPolivDraft.areas, togglePmPolivArea);
+  renderPolivChipGroup('pmPolivPuestos', getUniquePuestosForPoliv(), pmPolivDraft.puestos, togglePmPolivPuesto);
   document.getElementById('pmBtnDelete').classList.toggle('hidden', !pmEditingName);
   openModal('modalPersonEditor');
   // no autofocus in v10 to avoid mobile keyboard popup
@@ -4606,6 +5022,10 @@ function savePersonModal() {
     }
   }
   state.personMeta[newName] = { area, equipo, puesto, codigo };
+  if (typeof pmEditingName === 'string' && pmEditingName && pmEditingName !== newName && state.polivalencias) {
+    delete state.polivalencias[pmEditingName];
+  }
+  setPersonPolivalencias(newName, pmPolivDraft);
   if (String(puesto || '').toLowerCase().includes('carret') && !state.carretillerosList.some(c => normMatchName(c) === normMatchName(newName))) {
     state.carretillerosList.push(newName);
   }
@@ -4629,6 +5049,7 @@ function confirmDeleteCurrentPerson() {
 function deletePersonImmediate(nameToDelete) {
   state.plantillaList = state.plantillaList.filter(x => x !== nameToDelete);
   if (state.personMeta) delete state.personMeta[nameToDelete];
+  if (state.polivalencias) delete state.polivalencias[nameToDelete];
   removePersonFromTeams(nameToDelete);
   renderMasterAll();
   renderSheetView();
@@ -4761,7 +5182,7 @@ function deleteCodigo(i, skipConfirm) {
 function exportBackupJSON() {
   const b = new Blob([JSON.stringify(state, null, 2)], { type:'application/json' });
   const u = URL.createObjectURL(b);
-  const a = document.createElement('a'); a.href = u; a.download = `Copia_Parte_Produccion_v22_${todayISO()}.json`;
+  const a = document.createElement('a'); a.href = u; a.download = `Copia_Parte_Produccion_v23_${todayISO()}.json`;
   document.body.appendChild(a); a.click(); setTimeout(() => { a.remove(); URL.revokeObjectURL(u); }, 100);
   toast('Copia JSON descargada', 'ok');
 }
@@ -5253,5 +5674,31 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
   });
 }
 </script>
+
+<div id="modalPolivalencia" class="modal-backdrop">
+  <div class="modal" style="max-width:520px;">
+    <div class="modal-head">
+      <h3 id="polivModalTitle">Polivalencias</h3>
+      <button type="button" class="btn btn-sm" onclick="closeModal('modalPolivalencia')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="people-hint" style="margin-bottom:10px;">
+        Marca con un toque las <strong>líneas</strong> y <strong>puestos secundarios</strong> en los que este trabajador está habilitado (además de su puesto titular).
+      </div>
+      <div class="field" style="margin-bottom:12px;">
+        <label>Líneas secundarias</label>
+        <div id="quickPolivAreas" class="poliv-chips-grid"></div>
+      </div>
+      <div class="field">
+        <label>Puestos secundarios</label>
+        <div id="quickPolivPuestos" class="poliv-chips-grid"></div>
+      </div>
+    </div>
+    <div class="modal-foot" style="justify-content:flex-end;gap:8px;">
+      <button type="button" class="btn" onclick="closeModal('modalPolivalencia')">Cancelar</button>
+      <button type="button" class="btn btn-green" onclick="saveQuickPolivModal()">Guardar polivalencias</button>
+    </div>
+  </div>
+</div>
 </body>
 </html>
