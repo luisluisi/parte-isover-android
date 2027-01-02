@@ -1,4 +1,4 @@
-const CACHE_NAME = 'parte-isover-v24-1';
+const CACHE_NAME = 'parte-isover-v25-1';
 const CORE_ASSETS = [
   './',
   './index.html',
